@@ -1,0 +1,293 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --font-serif: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Kohen Avocats-inspired Parisian Editorial Palette */
+  --color-canvas: #f9f8f5;
+  --color-subtle: #f1efea;
+  --color-ink: #0c0d10;
+  --color-ink-soft: #181a20;
+  --color-muted: #5a5955;
+  --color-hairline: #dfddd6;
+  --color-hairline-dark: #252830;
+  --color-accent: #1d3b66;
+  --color-accent-soft: #2c5282;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle architectural editorial canvas — serene alabaster paper with hairline framing */
+.bg-editorial-paper {
+  background-color: #f9f8f5;
+  background-image: linear-gradient(
+      to right,
+      rgba(29, 59, 102, 0.03) 1px,
+      transparent 1px
+    );
+  background-size: 96px 96px;
+}
+
+/* Dark surface optical compensation */
+.ink-surface {
+  background-color: #0c0d10;
+  color: #f9f8f5;
+  letter-spacing: 0.01em;
+}
+
+/* Cortea-inspired aerospace slate dark polarity band for precision contrast */
+.cinema-slate-surface {
+  background-color: #0b1320;
+  background-image: radial-gradient(
+    ellipse 80% 60% at 50% 0%,
+    rgba(29, 59, 102, 0.32),
+    transparent 70%
+  );
+  color: #f9f8f5;
+  letter-spacing: 0.01em;
+}
+
+/* MeltKit-inspired true-neutral obsidian studio surface & luminous fluid stage */
+.meltkit-screening-surface {
+  background-color: #0b0b0d;
+  color: #efefef;
+  letter-spacing: -0.01em;
+}
+
+.meltkit-headline-grad {
+  background-image: linear-gradient(
+    92deg,
+    #ffffff 0%,
+    #eef3fb 34%,
+    #c6d8f8 68%,
+    #d9cef8 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes meltkit-aura-drift {
+  0% {
+    transform: translate3d(-4%, -3%, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.08) rotate(8deg);
+  }
+  100% {
+    transform: translate3d(-4%, -3%, 0) scale(1) rotate(0deg);
+  }
+}
+
+.meltkit-aura-band {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #141418;
+}
+
+.meltkit-aura-layer {
+  position: absolute;
+  inset: -28%;
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(54px) saturate(1.18);
+  opacity: 0.72;
+  animation: meltkit-aura-drift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.meltkit-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.16;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.24) 0.55px,
+    transparent 0.55px
+  );
+  background-size: 16px 16px;
+}
+
+/* MeltKit signature hover-only inset chromatic rim glow */
+.meltkit-glow-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #17171b;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+
+.meltkit-glow-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 46px 18px var(--melt-glow, rgba(114, 152, 232, 0.36));
+  opacity: 0;
+  transition: opacity 340ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .meltkit-glow-card:hover::before {
+    opacity: 0.55;
+  }
+  .meltkit-glow-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+}
+
+/* Luminous Museum Porcelain & North-Light Studio Cyclorama for Editorial Hero */
+.porcelain-light-studio {
+  background-color: #f9f8f4;
+  background-image:
+    radial-gradient(
+      ellipse 52% 56% at 74% 38%,
+      rgba(202, 219, 238, 0.42),
+      rgba(229, 234, 242, 0.16) 54%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 42% 45% at 14% 12%,
+      rgba(255, 255, 255, 0.96),
+      transparent 70%
+    ),
+    linear-gradient(180deg, #fcfbf8 0%, #f6f4ee 68%, #f2f0e9 100%);
+  color: #0c0d10;
+}
+
+.studio-grid-hairlines {
+  background-image:
+    linear-gradient(to right, rgba(12, 13, 16, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(12, 13, 16, 0.025) 1px, transparent 1px);
+  background-size: 88px 88px;
+}
+
+.hero-device-stage {
+  perspective: 1550px;
+}
+
+.titanium-chassis {
+  background: linear-gradient(
+    145deg,
+    #f3f5f8 0%,
+    #dce1e9 34%,
+    #bfc7d4 72%,
+    #e4e8ef 100%
+  );
+  box-shadow:
+    0 40px 80px -24px rgba(15, 23, 42, 0.24),
+    0 16px 32px -14px rgba(15, 23, 42, 0.14),
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 -1px 0 rgba(15, 23, 42, 0.18) inset;
+}
+
+.titanium-phone-chassis {
+  background: linear-gradient(
+    155deg,
+    #eef1f6 0%,
+    #cfd6e0 42%,
+    #aeb7c5 78%,
+    #dde2ea 100%
+  );
+  box-shadow:
+    0 32px 60px -16px rgba(15, 23, 42, 0.3),
+    0 12px 24px -10px rgba(15, 23, 42, 0.18),
+    0 1px 0 rgba(255, 255, 255, 0.95) inset;
+}
+
+.obsidian-pass-card {
+  background: linear-gradient(135deg, #1b2230 0%, #0d1119 52%, #070a10 100%);
+  box-shadow:
+    0 28px 54px -14px rgba(12, 16, 24, 0.42),
+    0 10px 22px -8px rgba(12, 16, 24, 0.26),
+    0 1px 0 rgba(255, 255, 255, 0.22) inset;
+}
+
+/* Cortea-inspired sibling-dimming focus (hover-other / focus-other) on fine pointers */
+@media (hover: hover) and (pointer: fine) {
+  .focus-group:hover > .focus-item:not(:hover) {
+    opacity: 0.58;
+  }
+  .focus-group > .focus-item {
+    transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 200ms ease,
+      background-color 200ms ease,
+      box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* Trakyo-inspired crisp sunken stone blueprint frame & tactile hairline surface lift */
+.sunken-blueprint {
+  background-color: #eae8e1;
+  border: 1px solid #dfddd6;
+}
+
+.editorial-card-lift {
+  box-shadow: 0 1px 2px rgba(12, 13, 16, 0.04),
+    0 8px 22px -12px rgba(12, 13, 16, 0.14);
+  transition: box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .editorial-card-lift:hover {
+    box-shadow: 0 2px 4px rgba(12, 13, 16, 0.05),
+      0 16px 34px -14px rgba(12, 13, 16, 0.22);
+    transform: translateY(-1px);
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

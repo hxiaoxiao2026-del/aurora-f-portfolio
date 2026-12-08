@@ -1,0 +1,17 @@
+Aurora（黄友情）作品集 · Gemini 改版资料
+线上参考版本 2d96377
+https://hxiaoxiao2026-del.github.io/portfoli_Aurora/
+
+可直接发送给 Gemini 的任务
+请先阅读附件，以现有 Aurora 作品集为参考，设计一个可独立分享的新版求职网页。让招聘方在不跳转的情况下也能理解我的定位、能力和代表成果。把现有作品集用于补充佐证，在具体能力或成果旁链接到相应的案例页。请先给出信息结构、关键文案、案例与证据链接对应表以及移动端交互建议，再根据确认的方向制作可浏览的预览。保持事实可核对，目标岗位、现有数据口径或项目职责不明确时请标注待补充。交付先用于本地预览，暂不配置 GitHub 发布。
+
+可引用的公开案例
+GTM 产品策划 https://hxiaoxiao2026-del.github.io/portfoli_Aurora/projects/product-planning/
+联合宣发 https://hxiaoxiao2026-del.github.io/portfoli_Aurora/projects/joint-promotion/
+市场传播策略 https://hxiaoxiao2026-del.github.io/portfoli_Aurora/projects/marketing-strategy/
+MaiX IP 营销 https://hxiaoxiao2026-del.github.io/portfoli_Aurora/projects/ip-marketing/
+70mai 品牌官网 https://hxiaoxiao2026-del.github.io/portfoli_Aurora/projects/brand-website/
+A810 摄影合作贡献 6000万+ PV，M800《云南色彩之旅》贡献超 400 万 PV。引用时注明项目复盘口径。
+
+阅读顺序
+先读 02 页面文案与导航和 08 视觉参考。03–04 是按路径分组的可编辑源码，05–06 和 09 是完整页面 HTML 参考。07 是素材索引。大图、视频和字体原件从本地完整改版资料包按原路径取用。原始历史物料中的旧数据请以本说明和新版网页为准。

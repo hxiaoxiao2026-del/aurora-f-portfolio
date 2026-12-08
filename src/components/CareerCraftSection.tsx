@@ -106,8 +106,8 @@ export function CareerCraftSection({ lang }: CareerCraftSectionProps) {
                     </span>
                     <span className="font-semibold text-[#12151C]">
                       {lang === 'zh'
-                        ? '七十迈 · 11 款 S 级硬件全球上市物料统筹'
-                        : '70mai · 11 S-tier hardware global launch lead'}
+                        ? '七十迈 · 11 款 S 级 + 20+ 长尾 · 交付评分 93.37'
+                        : '70mai · 11 S-tier + 20+ core · 93.37 QA'}
                     </span>
                   </li>
                   <li className="flex gap-2.5">
@@ -116,8 +116,8 @@ export function CareerCraftSection({ lang }: CareerCraftSectionProps) {
                     </span>
                     <span>
                       {lang === 'zh'
-                        ? 'AI 原生创意预演与 Vibe Coding 活原型实践'
-                        : 'AI-native pre-viz & Vibe Coding prototypes'}
+                        ? '独立顾问 · AI 原生工作流与全球发布体系拆解'
+                        : 'Independent · AI workflow & global launch studies'}
                     </span>
                   </li>
                 </ol>
@@ -143,10 +143,10 @@ export function CareerCraftSection({ lang }: CareerCraftSectionProps) {
                 </p>
               </div>
 
-              {/* Compact 5-Pillar Craft Matrix */}
+              {/* Compact 4-Pillar Professional Skills Matrix */}
               <div className="gallery-card rounded-[22px] p-5">
                 <p className="font-mono text-[11px] font-semibold tracking-wider text-[#1449B8] uppercase">
-                  {lang === 'zh' ? '专业能力栈 · 5 维底盘' : '5-PILLAR CRAFT STACK'}
+                  {lang === 'zh' ? '专业能力 · 4 大模块' : '4-PILLAR CRAFT STACK'}
                 </p>
                 <div className="mt-3 space-y-2.5">
                   {SKILL_GROUPS.map((group) => (

@@ -279,10 +279,10 @@ const BOM_ITEMS: BomItem[] = [
       en: 'Core ID Exploded View & CMFP 3D Render Kit',
     },
     stage: 'tease',
-    stageLabel: { zh: '预热蓄水', en: 'Tease' },
-    window: 'W1–W3',
+    stageLabel: { zh: '资料与卖点', en: 'Brief & Specs' },
+    window: 'T-120→T-90',
     tiers: ['flagship', 'core'],
-    owner: { zh: '3D 制作方 + ID/产研', en: '3D Studio + ID/R&D' },
+    owner: { zh: '3D 制作方 + ID/研发', en: '3D Studio + ID/R&D' },
     governanceTag: { zh: '3D 底座可跨 SKU 复用', en: 'Modular 3D Reuse' },
     defaultChecked: true,
   },
@@ -294,8 +294,8 @@ const BOM_ITEMS: BomItem[] = [
       en: 'Global Hero KV Master (16:9 / 9:16 / 3:4 / Ultra-Wide)',
     },
     stage: 'tease',
-    stageLabel: { zh: '预热蓄水', en: 'Tease' },
-    window: 'W2–W4',
+    stageLabel: { zh: '策划定调', en: 'Creative Lock' },
+    window: 'T-90→T-60',
     tiers: ['flagship', 'core'],
     owner: { zh: '品牌创意 + 平面团队', en: 'Brand Creative + Graphic' },
     governanceTag: { zh: '文案/脚标独立分层', en: 'Layered Copy & Legal' },
@@ -309,11 +309,11 @@ const BOM_ITEMS: BomItem[] = [
       en: '60s Hero TVC + 15s/6s Vertical Social Cuts (CN/EN)',
     },
     stage: 'launch',
-    stageLabel: { zh: '首发引爆', en: 'Launch' },
-    window: 'W2–W6',
+    stageLabel: { zh: '拍摄制作', en: 'Production' },
+    window: 'T-90→T-45',
     tiers: ['flagship'],
     owner: { zh: '一级影视制作方 + 导演', en: 'Tier-1 Production House' },
-    governanceTag: { zh: '预演分镜前置锁版', en: 'AI Pre-Viz Locked' },
+    governanceTag: { zh: 'AI 分镜前置锁版', en: 'AI Pre-Viz Locked' },
     defaultChecked: true,
   },
   {
@@ -324,8 +324,8 @@ const BOM_ITEMS: BomItem[] = [
       en: 'Industrial Design Film & Real-World Proof Clips',
     },
     stage: 'launch',
-    stageLabel: { zh: '首发引爆', en: 'Launch' },
-    window: 'W3–W6',
+    stageLabel: { zh: '拍摄制作', en: 'Production' },
+    window: 'T-75→T-45',
     tiers: ['flagship', 'core'],
     owner: { zh: '产品策划 + 棚拍/实测组', en: 'Product GTM + Shoot Team' },
     governanceTag: { zh: '5 秒直观验证核心卖点', en: '5s Visual Proof' },
@@ -339,8 +339,8 @@ const BOM_ITEMS: BomItem[] = [
       en: 'Official 4K Product Web Page & Raw Sample Gallery',
     },
     stage: 'launch',
-    stageLabel: { zh: '首发引爆', en: 'Launch' },
-    window: 'W4–W7',
+    stageLabel: { zh: '审校上线', en: 'QA & Launch' },
+    window: 'T-45→T-15',
     tiers: ['flagship'],
     owner: { zh: '官网前端 + 视觉设计', en: 'Web Dev + Visual Design' },
     governanceTag: { zh: 'CN / Global 双站同频', en: 'CN & Global Sync' },
@@ -350,45 +350,45 @@ const BOM_ITEMS: BomItem[] = [
     id: 'bom-pdp',
     code: 'AST-06',
     name: {
-      zh: '全渠道电商商详（京东/天猫/有品 + 透明配件总价卡）',
-      en: 'E-Commerce PDPs (JD/Tmall + Transparent Bundle Cards)',
+      zh: '全渠道电商商详（小米商城/有品/京东/天猫 + 透明配件总价卡）',
+      en: 'Omnichannel PDPs (Xiaomi Mall/Youpin/JD/Tmall + Bundle Card)',
     },
     stage: 'convert',
     stageLabel: { zh: '转化承接', en: 'Convert' },
-    window: 'W4–W7',
+    window: 'T-60→T-30',
     tiers: ['flagship', 'core'],
-    owner: { zh: '电商视觉 + 运营/客服', en: 'E-Comm Design + Ops' },
-    governanceTag: { zh: '防退货与转化摩擦校验', en: 'Friction-Audited' },
+    owner: { zh: '电商视觉 + 运营/法务', en: 'E-Comm Design + Legal' },
+    governanceTag: { zh: '模板化 Brief 一次过审', en: '1st-Pass Brief QA' },
     defaultChecked: true,
   },
   {
     id: 'bom-ooh',
     code: 'AST-07',
     name: {
-      zh: '海外 Amazon A+ 及欧洲/东南亚干道大牌与公交 OOH 延展',
-      en: 'Overseas Amazon A+ & EU/SEA Billboard / Transit OOH',
+      zh: '海外 Global 物料包、M310 区域本地化及欧洲/东南亚干道 OOH',
+      en: 'Global Launch Kit, Regional Localization & EU/SEA OOH',
     },
     stage: 'convert',
-    stageLabel: { zh: '转化承接', en: 'Convert' },
-    window: 'W5–W7',
+    stageLabel: { zh: '全球落地', en: 'Global Rollout' },
+    window: 'T-45→T-15',
     tiers: ['flagship'],
-    owner: { zh: '海外区域市场 + 执行方', en: 'Regional GTM + Agency' },
-    governanceTag: { zh: '区域法务与安全边界校验', en: 'Regional Compliance' },
+    owner: { zh: '英文 Brief + 海外区域团队', en: 'EN Brief + Regional GTM' },
+    governanceTag: { zh: '30% 欧语膨胀安全区', en: '30% Copy Safe Zone' },
     defaultChecked: false,
   },
   {
     id: 'bom-pack',
     code: 'AST-08',
     name: {
-      zh: '系列视觉规范手册 & 包材高清印刷专色工艺文件',
-      en: 'Series Visual Guidelines & Print-Ready Packaging Art',
+      zh: '系列视觉规范手册（十大印记 + CIS）& 包材高清专色工艺文件',
+      en: 'Series Visual Standards (CIS) & Print-Ready Packaging Art',
     },
     stage: 'convert',
-    stageLabel: { zh: '转化承接', en: 'Convert' },
-    window: 'W3–W6',
+    stageLabel: { zh: '规范锁版', en: 'Spec Lock' },
+    window: 'T-90→T-30',
     tiers: ['flagship', 'core'],
-    owner: { zh: '视觉规范 + 包材供应链', en: 'Visual Standards + Print' },
-    governanceTag: { zh: '提前 W3 前置锁专色', en: 'W3 Pantone Lock' },
+    owner: { zh: '视觉规范 + 采购/包材链', en: 'Standards + Packaging' },
+    governanceTag: { zh: 'TTM T-30 终版冻结', en: 'T-30 Final Freeze' },
     defaultChecked: true,
   },
 ];
@@ -396,70 +396,70 @@ const BOM_ITEMS: BomItem[] = [
 const QA_CHECKPOINTS: QaCheckpoint[] = [
   {
     id: 'qa-cmfp',
-    gate: { zh: 'Gate 01 · 材质光影', en: 'Gate 01 · CMFP Fidelity' },
+    gate: { zh: 'Gate 01 · 设计审（CMFP 与 CIS）', en: 'Gate 01 · Design Audit (CMFP & CIS)' },
     title: {
-      zh: '金属/玻璃/机身纹理与真机打样色差 ≤ ΔE 2.0',
-      en: 'Render Material & Color Accuracy vs. Physical Sample',
+      zh: '金属/玻璃/机身材质与真机打样一致 + 品牌十大印记校验',
+      en: 'Render CMFP Fidelity vs. Physical Sample & CIS Compliance',
     },
     criterion: {
-      zh: '暗调光影下机身接缝、镜头镀膜与 Logo 工艺须与量产机一致，杜绝塑料感渲染失真。',
-      en: 'Seams, lens coating, and logo finish match mass-production units with zero plastic artifacts.',
+      zh: '暗调光影下机身接缝、镜头镀膜、字阶与色彩严格遵循统一视觉规范，杜绝塑料感渲染失真。',
+      en: 'Seams, lens coating, type scale & color match production samples and unified CIS guidelines.',
     },
     severity: 'P0',
     defaultStatus: 'pass',
   },
   {
-    id: 'qa-promise',
-    gate: { zh: 'Gate 02 · 合规红线', en: 'Gate 02 · Legal Red-Line' },
+    id: 'qa-tech',
+    gate: { zh: 'Gate 02 · 技术审（参数与实拍一致）', en: 'Gate 02 · Tech Audit (Spec Accuracy)' },
     title: {
-      zh: '「能演示 vs 能承诺」技术边界与实验室脚标核验',
-      en: 'Demo vs. Promise Claim & Lab Footnote Audit',
+      zh: '「能演示 vs 能承诺」技术边界与实验室实测脚标核验',
+      en: 'Demo vs. Promise Technical Boundary & Lab Footnote Check',
     },
     criterion: {
-      zh: '所有画质、续航、广角与双摄对比均标注实测条件，零夸大宣传、一次通过法务/BGC 审核。',
-      en: 'Every optical, battery, or FOV claim carries audited lab footnotes for first-pass legal/BGC sign-off.',
+      zh: '所有画质、续航、广角与双摄对比均由研发复核并标注照度/车速等实测条件，零参数误标。',
+      en: 'Every optical, battery, or FOV claim is R&D-verified with exact lab test footnotes.',
     },
     severity: 'P0',
     defaultStatus: 'pass',
   },
   {
-    id: 'qa-ratio',
-    gate: { zh: 'Gate 03 · 全球适配', en: 'Gate 03 · Global Ratios' },
+    id: 'qa-legal',
+    gate: { zh: 'Gate 03 · 法务审（海内外合规红线）', en: 'Gate 03 · Legal Audit (CN & Global)' },
     title: {
-      zh: '横屏 16:9 / 竖屏 9:16 / 户外超宽安全裁切区校验',
-      en: 'Safe-Zone Cropping Across 16:9, 9:16 & OOH Ratios',
+      zh: '绝对化用语、专利/肖像/音乐授权与海外区域法规校验',
+      en: 'Ad-Law Claims, IP/Talent/Music Rights & Regional Compliance',
     },
     criterion: {
-      zh: '英文/欧语长文案膨胀 30% 后不遮挡产品主体，各市场主视觉保持一致视觉重心。',
-      en: '30% longer European/EN copy never obscures hardware silhouette; focal hierarchy stays intact.',
+      zh: '国内广告法与海外欧洲/东南亚合规前置审校，守住「拾柴」五道审核一次过审率（93.37 标杆）。',
+      en: 'Clears domestic & overseas compliance upfront to sustain first-pass approval (93.37 benchmark).',
+    },
+    severity: 'P0',
+    defaultStatus: 'pass',
+  },
+  {
+    id: 'qa-safety',
+    gate: { zh: 'Gate 04 · 安全审（场景与隐私规范）', en: 'Gate 04 · Safety & Privacy Audit' },
+    title: {
+      zh: '车载驾驶安全画面、安防隐私合规与多比例安全裁切区检查',
+      en: 'Driving Safety, Privacy Visuals & Multi-Ratio Crop Safety',
+    },
+    criterion: {
+      zh: '规避行车遮挡视线/危险驾驶示意；英文与欧语长文案膨胀 30% 后不遮挡机身主体与安全提示。',
+      en: 'Zero unsafe driving visuals; 30% European copy expansion never obscures hardware or safety notes.',
     },
     severity: 'P1',
     defaultStatus: 'pass',
   },
   {
-    id: 'qa-sku',
-    gate: { zh: 'Gate 04 · 转化防摩擦', en: 'Gate 04 · Conversion UX' },
+    id: 'qa-launch',
+    gate: { zh: 'Gate 05 · 上市审（转化与包材终端）', en: 'Gate 05 · Launch Readiness Audit' },
     title: {
-      zh: '电商首屏 5 秒卖点验证 & 透明配件总价卡检查',
-      en: '5-Second Above-the-Fold Proof & Bundle Price Clarity',
+      zh: '首屏 5 秒卖点验证、透明配件总价卡与 300dpi 包材终稿',
+      en: '5-Second PDP Proof, Transparent Bundle Pricing & 300dpi Print',
     },
     criterion: {
-      zh: '实拍对比动图/切片直接嵌入核心卖点旁，标配与选配配件清晰区分，降低售前跳出与退货。',
-      en: 'Side-by-side proof embedded beside claims; required accessories and total cost clearly stated.',
-    },
-    severity: 'P1',
-    defaultStatus: 'pass',
-  },
-  {
-    id: 'qa-print',
-    gate: { zh: 'Gate 05 · 印刷与性能', en: 'Gate 05 · Print & Web' },
-    title: {
-      zh: '包材 CMYK/专色出血验收 + 官网 4K 物料首屏加载优化',
-      en: 'Packaging CMYK/Bleed QA + 4K Web Asset Compression',
-    },
-    criterion: {
-      zh: '印刷源文件 300dpi 转曲无缺字；官网 WebP/MP4 码率分级压缩，兼顾画质与秒开。',
-      en: '300dpi outlined print files verified; WebP/MP4 bitrate tiers keep 4K visuals crisp and fast.',
+      zh: '对比短切片直接嵌入卖点旁、配件总价一屏说清；包材转曲无缺字，官网 4K 物料分级压缩秒开。',
+      en: 'Proof clips embedded beside claims, bundle cost clear, outlined 300dpi print & fast 4K web assets.',
     },
     severity: 'P1',
     defaultStatus: 'pass',
@@ -1103,11 +1103,11 @@ export function FlagshipLaunchPlaybook({ lang }: FlagshipLaunchPlaybookProps) {
                         [
                           {
                             id: 'flagship',
-                            label: { zh: 'S 级全球旗舰', en: 'S-Tier Global' },
+                            label: { zh: 'S 级全球旗舰（120天全套）', en: 'S-Tier Global (T-120 Full)' },
                           },
                           {
                             id: 'core',
-                            label: { zh: '常规主推款', en: 'Core SKU' },
+                            label: { zh: '长尾/常规款（20+ 模板包）', en: 'Long-Tail / Core (Templated)' },
                           },
                         ] as const
                       ).map((tier) => (
@@ -1369,13 +1369,13 @@ export function FlagshipLaunchPlaybook({ lang }: FlagshipLaunchPlaybookProps) {
                   <div>
                     <p className="font-mono text-[11px] font-semibold text-[#1449B8] uppercase">
                       {lang === 'zh'
-                        ? 'WEIGHTED BIDDING SIMULATOR · 动态权重算分'
-                        : 'WEIGHTED BIDDING SIMULATOR'}
+                        ? '5-POINT VENDOR TIERING · 5 分制双轨选商与熔断模拟'
+                        : '5-POINT VENDOR TIERING & FAILOVER SIMULATOR'}
                     </p>
                     <p className="mt-1 text-xs text-[#525D70]">
                       {lang === 'zh'
-                        ? '切换不同上市场景权重，实时重算 3 家候选制作方的加权综合分与推荐排序。'
-                        : 'Switch launch priority presets to re-rank the 3 candidate vendors in real time.'}
+                        ? '切换不同上市场景权重，实时重算候选制作方综合分（实战控本参考：X800 以 17.5 万完成 18 图素 + 4 短片 + 双详情）。'
+                        : 'Switch launch priority presets to re-rank candidate studios (lean benchmark: X800 delivered 18 renders + 4 films + 2 PDPs at 175K RMB).'}
                     </p>
                   </div>
 

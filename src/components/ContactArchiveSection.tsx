@@ -70,8 +70,8 @@ export function ContactArchiveSection({ lang }: ContactArchiveSectionProps) {
     setFormError('');
     const subject = encodeURIComponent(
       lang === 'zh'
-        ? `【面谈邀请】创意经理 · 全球上市创意物料（KV / TVC / ID 图 / 系列视觉规范）— ${trimmedName}${senderOrg.trim() ? `（${senderOrg.trim()}）` : ''}`
-        : `[Interview Inquiry] Creative Manager · Global Launch Creatives — ${trimmedName}${senderOrg.trim() ? ` (${senderOrg.trim()})` : ''}`
+        ? `【面谈邀请】创意经理 · 全球上市创意物料与创意生产管理 — ${trimmedName}${senderOrg.trim() ? `（${senderOrg.trim()}）` : ''}`
+        : `[Interview Inquiry] Creative Manager · Global Launch Creatives & Production — ${trimmedName}${senderOrg.trim() ? ` (${senderOrg.trim()})` : ''}`
     );
     const body = encodeURIComponent(
       `${lang === 'zh' ? '称呼' : 'Name'}: ${trimmedName}\n` +
@@ -181,19 +181,19 @@ export function ContactArchiveSection({ lang }: ContactArchiveSectionProps) {
                   {lang === 'zh' ? (
                     <>
                       预约面谈：
-                      <span className="text-[#D4830A]">创意经理与全球上市物料</span>
+                      <span className="text-[#D4830A]">全球上市物料与生产管理</span>
                     </>
                   ) : (
                     <>
                       Direct Inquiry:{' '}
-                      <span className="text-[#D4830A]">Global Launch Creative</span>
+                      <span className="text-[#D4830A]">Global Launch & Production</span>
                     </>
                   )}
                 </h2>
                 <p className="mt-3 text-[14.5px] leading-[1.74] text-[#525D70]">
                   {lang === 'zh'
-                    ? '常驻上海，支持线上与现场作品集深聊，可一键复制联系方式或直接发送面谈邀约。'
-                    : 'Based in Shanghai. Available for virtual or onsite portfolio walkthroughs.'}
+                    ? '常驻上海（可出差、支持全球发布），英语可作工作语言。结案报告、供应商比价表、多轮验收评分表与投放数据原档均可按需提供，供面试前核验。'
+                    : 'Based in Shanghai (open to travel & global launches; working English). Full post-mortems, vendor bid sheets, QA scorecards, and campaign data are available upon request.'}
                 </p>
               </div>
 
@@ -413,8 +413,8 @@ export function ContactArchiveSection({ lang }: ContactArchiveSectionProps) {
             </span>
             <span>
               {lang === 'zh'
-                ? '应聘方向：创意经理 · 全球上市创意物料（KV / TVC / ID 图 / 系列视觉规范）'
-                : 'Target Role: Creative Manager · Global Launch Creatives (KV / TVC / ID / Series Guidelines)'}
+                ? '应聘方向：创意经理 · 全球上市创意物料与创意生产管理'
+                : 'Target Role: Creative Manager · Global Launch Creatives & Production Management'}
             </span>
           </div>
 

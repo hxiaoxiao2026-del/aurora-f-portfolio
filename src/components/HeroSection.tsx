@@ -14,8 +14,16 @@ interface HeroSectionProps {
 }
 
 const RHYTHM_BEATS = {
-  zh: ['11 款 S 级全球新品', 'KV · TVC · ID 图 · 系列视觉规范', '可验证商业 ROI'],
-  en: ['11 S-Tier Global Launches', 'KV · TVC · ID Visuals · Guidelines', 'Audited Commercial ROI'],
+  zh: [
+    '一张 Brief 对齐五端协同',
+    '一套规范管住双品牌五品类',
+    '一套验收标准卡住全球交付',
+  ],
+  en: [
+    'One Brief Across 5 Functions',
+    'One Standard Across 2 Brands & 5 Lines',
+    'One QA Bar for Global Rollouts',
+  ],
 };
 
 export function HeroSection({ lang, onChangeLang }: HeroSectionProps) {
@@ -66,14 +74,14 @@ export function HeroSection({ lang, onChangeLang }: HeroSectionProps) {
           </div>
         </div>
 
-        {/* Asymmetric 12-Column Hero Stage: Left 7-Col Editorial Thesis + Right 5-Col Staggered Metric Cards */}
+        {/* Asymmetric 12-Column Hero Stage: Left Editorial Thesis + Right 4 Horizontal Metric Strips */}
         <div className="mt-10 grid grid-cols-1 items-center gap-12 sm:mt-14 lg:grid-cols-12 lg:gap-10">
-          {/* Left 7 Columns */}
-          <div className="lg:col-span-7">
+          {/* Left Column */}
+          <div className="lg:col-span-6 xl:col-span-7">
             <p className="font-mono text-xs font-semibold tracking-wider text-[#1449B8] uppercase">
               {lang === 'zh'
-                ? '00 · Aurora 黄友情 · Creative Manager'
-                : '00 · Aurora Huang · Creative Manager'}
+                ? '00 · Aurora 黄友情 · 8 年品牌创意 · 小米生态链 5.5 年 + 4A / 影视 2.5 年'
+                : '00 · Aurora Huang · 8 Yrs Brand Creative · 5.5 Yrs Xiaomi Ecosystem + 2.5 Yrs 4A'}
             </p>
 
             {/* Two-Tone Formula Headline: #12151C + #D4830A, weight 800, tight tracking */}
@@ -81,21 +89,21 @@ export function HeroSection({ lang, onChangeLang }: HeroSectionProps) {
               {lang === 'zh' ? (
                 <>
                   把硬核工程语言，
-                  <br className="hidden sm:inline" />
+                  <br />
                   转译为
-                  <span className="text-[#D4830A]">全球一致的上市创意物料。</span>
+                  <span className="text-[#D4830A]">全球复用的品牌创意资产</span>
                 </>
               ) : (
                 <>
-                  Turning hardware engineering into{' '}
+                  Translating engineering language into{' '}
                   <span className="text-[#D4830A]">
-                    globally consistent launch creatives.
+                    globally reusable brand creative assets
                   </span>
                 </>
               )}
             </h1>
 
-            {/* 3-Beat Rhythmic Short Statement (Unboxed Zero-Pill Typography) */}
+            {/* 3-Beat Rhythmic Method Statement (Unboxed Zero-Pill Typography) */}
             <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13.5px] font-semibold text-[#12151C]">
               {RHYTHM_BEATS[lang].map((beat, idx) => (
                 <span key={beat} className="inline-flex items-center gap-3">
@@ -112,7 +120,7 @@ export function HeroSection({ lang, onChangeLang }: HeroSectionProps) {
               ))}
             </div>
 
-            <p className="mt-5 max-w-[58ch] text-[15px] leading-[1.76] text-[#525D70]">
+            <p className="mt-5 max-w-[60ch] text-[15px] leading-[1.76] text-[#525D70]">
               {UI_COPY.hero.lead[lang]}
             </p>
 
@@ -138,31 +146,32 @@ export function HeroSection({ lang, onChangeLang }: HeroSectionProps) {
             </div>
           </div>
 
-          {/* Right 5 Columns: 4 Horizontal Bar-Style Core Data Strips */}
-          <div className="lg:col-span-5">
-            <div className="flex flex-col gap-3">
+          {/* Right Column: 4 Restrained, Refined Horizontal Metric Strips */}
+          <div className="lg:col-span-6 xl:col-span-5">
+            <div className="flex flex-col gap-2 lg:ml-auto lg:max-w-[456px]">
               {HERO_METRICS.map((metric, idx) => (
                 <div
                   key={metric.label.en}
-                  className="gallery-card gallery-card-hover flex flex-col justify-between gap-2.5 rounded-[20px] px-5 py-4 sm:flex-row sm:items-center sm:gap-5"
+                  className="gallery-card gallery-card-hover rounded-[16px] bg-white/92 px-4 py-2.5 backdrop-blur-sm"
                 >
-                  <div className="flex items-center gap-3.5 shrink-0">
-                    <span className="font-mono text-xs font-bold text-[#D4830A] tabular-nums">
-                      0{idx + 1}
-                    </span>
-                    <p className="font-mono text-xl font-bold tracking-tight text-[#1449B8] tabular-nums sm:min-w-[148px] sm:text-[21px]">
-                      <CountUpMetric text={metric.value[lang]} />
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-2.5 gap-y-0.5">
+                    <div className="flex items-baseline gap-2">
+                      <span className="font-mono text-[10.5px] font-semibold text-[#D4830A] tabular-nums">
+                        0{idx + 1}
+                      </span>
+                      <p className="font-mono text-[15.5px] font-bold tracking-tight text-[#1449B8] tabular-nums sm:text-[16px]">
+                        <CountUpMetric text={metric.value[lang]} />
+                      </p>
+                    </div>
+
+                    <p className="text-[12px] font-semibold leading-snug text-[#12151C]">
+                      {metric.label[lang]}
                     </p>
                   </div>
 
-                  <div className="min-w-0 flex-1 border-t border-[#E6EDF6] pt-2 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-4">
-                    <p className="truncate text-[13.5px] font-bold leading-snug text-[#12151C]">
-                      {metric.label[lang]}
-                    </p>
-                    <p className="mt-0.5 line-clamp-1 text-xs leading-relaxed text-[#525D70]">
-                      {metric.detail[lang]}
-                    </p>
-                  </div>
+                  <p className="mt-1 border-t border-[#E6EDF6]/80 pt-1 pl-[22px] text-[11.5px] leading-[1.55] text-[#647084]">
+                    {metric.detail[lang]}
+                  </p>
                 </div>
               ))}
             </div>

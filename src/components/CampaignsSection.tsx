@@ -29,35 +29,35 @@ interface ConciseCardMeta {
 const CONCISE_CARD_META: Record<string, ConciseCardMeta> = {
   '70mai-a810-m800': {
     metric: {
-      zh: '6,000万+ PV · 京东 +269.85%',
-      en: '60M+ PV · JD +269.85%',
+      zh: '1 亿+ 曝光 · 京东 +269.85%',
+      en: '100M+ Reach · JD +269.85%',
     },
     shortTitle: {
       zh: '70mai A810 / M800 旗舰影像',
       en: '70mai A810 / M800 Flagship',
     },
     shortSubtitle: {
-      zh: '光学巨幕首发与六维复盘，驱动首月京东转化达 5.03%',
-      en: 'Optical launch & 6-dim audit lifting JD launch conversion to 5.03%',
+      zh: '全年曝光 1 亿+、首期行业 4K 销量第一；六维复盘驱动京东转化达 5.03%',
+      en: '100M+ annual reach & #1 4K launch sales; 6-dim audit lifted JD conversion to 5.03%',
     },
   },
   'xiaomi-doorbell-4': {
     metric: {
-      zh: '1.3× 预算 · 提前 1 个月',
-      en: '1.3x Budget · 1 Mo Early',
+      zh: '1.3× 预算 · 交付评分 93.37',
+      en: '1.3x Budget · 93.37 QA Score',
     },
     shortTitle: {
       zh: '小米智能门铃 4 / 4 Pro 双发',
       en: 'Xiaomi Doorbell 4 / 4 Pro',
     },
     shortSubtitle: {
-      zh: '模块化 3D 复用，按红线交付双机视觉与全套包材',
-      en: 'Modular 3D reuse delivering twin visuals & print packaging early',
+      zh: '模块化 3D 复用提前 1 月双发，独立走通小米「拾柴」五道审核一次过审',
+      en: 'Modular 3D reuse shipped 1 mo early with first-pass 5-gate Xiaomi Shichai sign-off',
     },
   },
   'xiaomi-bw500': {
     metric: {
-      zh: '4 品并发 · 一次过审',
+      zh: '4 品并发 · 双线一次过审',
       en: '4 Concurrent · 1st-Pass QA',
     },
     shortTitle: {
@@ -65,8 +65,8 @@ const CONCISE_CARD_META: Record<string, ConciseCardMeta> = {
       en: 'Xiaomi BW500 CN & Global',
     },
     shortSubtitle: {
-      zh: '中途接盘启动熔断换商，守住国内与 Global 同步验收',
-      en: 'Mid-cycle Tier-1 vendor failover securing CN & Global sign-off',
+      zh: '5 分制双轨选商与熔断换商，守住国内众筹与海外 Global 同步验收',
+      en: '5-point dual-track vendor pool & failover securing CN crowdfunding + Global sign-off',
     },
   },
 };
@@ -146,12 +146,27 @@ const METHODOLOGY_AUDIT_ROWS: AuditRow[] = [
       en: 'BW500 inherited mid-cycle; incumbent render defects stalled Xiaomi brand audit',
     },
     action: {
-      zh: '直连小米项目组对齐标准，触发一级供应商熔断替换预案高密盯审',
-      en: 'Aligned directly with Xiaomi audit leads and executed Tier-1 vendor failover',
+      zh: '直连平台方对齐标准，触发 5 分制资源库一级供应商熔断替换预案',
+      en: 'Aligned directly with platform leads and triggered Tier-1 vendor failover',
     },
     result: {
       zh: '国内众筹与 Global 一次过审',
       en: 'First-pass CN & Global sign-off',
+    },
+  },
+  {
+    dimension: { zh: '06 · 长尾分流与控本', en: '06 · Long-Tail & Cost' },
+    painPoint: {
+      zh: '20+ 常规与在售新品易挤占 S 级旗舰创意资源，多方沟通返工耗时',
+      en: '20+ regular/sustaining SKUs risked draining flagship creative bandwidth',
+    },
+    action: {
+      zh: '上市前 120 天 SOP + 跨部门统一需求单，长尾走模块化物料包与双轨比价',
+      en: 'Built T-120 SOP, unified cross-team brief & templated long-tail modular kits',
+    },
+    result: {
+      zh: '交付评分 93.37 · X800 仅 17.5 万',
+      en: '93.37 QA Score · X800 at 175K RMB',
     },
   },
 ];

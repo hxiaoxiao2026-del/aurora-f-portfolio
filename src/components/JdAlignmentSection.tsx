@@ -45,51 +45,51 @@ const CAPABILITY_TABS: CapabilityTabItem[] = [
   {
     id: 'global-visual',
     index: '01',
-    tabLabel: { zh: '全球上市视觉', en: 'Global Visuals' },
-    tabSub: { zh: 'KV · ID · 系列规范', en: 'KV · ID · Standards' },
+    tabLabel: { zh: '全球上市物料', en: 'Global Launch Kits' },
+    tabSub: { zh: '五品类 · 全档位', en: '5 Lines · All Tiers' },
     relatedCaseId: '70mai-a810-m800',
     headline: {
-      zh: '统一 KV、TVC、ID 图与系列视觉规范的全球标准交付',
-      en: 'Unified KV, TVC, ID Render & Series Visual Standards',
+      zh: '五条产品线全档位覆盖，把硬件卖点做成可全球复用的视觉资产',
+      en: 'Full-Tier Launch Visual Systems Across 5 Hardware Lines',
     },
     positioning: {
-      zh: '在小米 / 米家与 70mai 双体系下主导 11 款 S 级旗舰视觉，兼顾发布会巨幕、海外 OOH 大牌与高低档位差异化表达。',
-      en: 'Directed full launch visual kits across 11 S-tier SKUs under Xiaomi, Mijia & 70mai guidelines—from keynotes to SEA/EU OOH.',
+      zh: '统筹小米 / 米家 / 70mai 三品牌，覆盖车载影像、智能安防、智能养宠、储能、智能穿戴五条线及 A200 到 X800 全档位，11 款 S 级零延误且多款位居品类第一。',
+      en: 'Directed launch kits across Xiaomi, Mijia & 70mai spanning 5 categories and A200–X800 tiers—11 zero-slip S-tier launches with multiple #1 bestsellers.',
     },
-    keyMetric: { zh: '11 款 S 级 · 103 张 KV', en: '11 S-Tier · 103 KVs' },
-    keyMetricLabel: { zh: '全形态上市资产沉淀', en: 'Launch Asset Volume' },
+    keyMetric: { zh: '11 款 S 级 · 1,000+ 物料', en: '11 S-Tier · 1,000+ Assets' },
+    keyMetricLabel: { zh: '52 策划案 · 103 主视觉 · 17 成片', en: '52 Decks · 103 KVs · 17 Films' },
     visualSrc: `${PORTFOLIO_BASE}/projects/poster-showcase/22-X800-行车记录仪.webp`,
     visualCaption: {
-      zh: '70mai X800 暗调精密工业主视觉 · 适配海外大屏与发布会巨幕',
-      en: '70mai X800 dark industrial KV built for keynote screens & global OOH',
+      zh: '70mai X800 暗调精密工业主视觉 · 适配发布会巨幕与海外 OOH 大牌',
+      en: '70mai X800 dark industrial KV built for keynotes & global OOH',
     },
     visualTone: 'dark',
     points: [
       {
-        conclusion: { zh: '全球大画幅一致验收', en: 'Global OOH & Keynote Consistency' },
+        conclusion: { zh: '全形态上市资产体系化产出', en: 'End-to-End Multi-Format Asset Delivery' },
         evidence: {
-          zh: '主导 A810 巨幕发布会主视觉，并把控东南亚/欧洲干道大牌、公交车身多比例裁切与色准验收。',
-          en: 'Directed A810 keynote visual language and multi-ratio OOH / transit adaptations across SEA and Europe.',
+          zh: '涵盖 KV、ID 图与 3D 渲染、白底/场景图、TVC、外观与功能视频、产品图赏、预热与详情页；累计沉淀 52 份策划案、1,000+ 物料、103 张主视觉与 17 支成片。',
+          en: 'Delivered KVs, 3D ID renders, studio/lifestyle shots, TVCs, design/feature films, teasers & PDPs—totalling 52 decks, 1,000+ visuals, 103 KVs & 17 films.',
         },
       },
       {
-        conclusion: { zh: '全形态物料闭环沉淀', en: 'Full-Format Asset Library' },
+        conclusion: { zh: '国内 + Global 双线与区域本地化', en: 'CN + Global Dual-Track Localization' },
         evidence: {
-          zh: '累计交付 52 份核心策划案、1,000+ 视觉素材（103 张精选海报）、17 支成片、12 套中英商详与 4K 官网。',
-          en: 'Delivered 52 launch decks, 1,000+ graphics (103 hero posters), 17 films, 12 CN/EN PDPs & official 4K web hub.',
+          zh: '全周期统筹 A810 东南亚/欧洲户外大牌与交通媒体、BW500 国内众筹 + 海外 Global 物料包及 M310 区域本地化延展，兼顾小米商城、有品、天猫/京东多平台。',
+          en: 'Managed A810 SEA/EU OOH & transit media, BW500 CN crowdfunding + Global kits, and M310 regional localization across Xiaomi Mall, Youpin, Tmall & JD.',
         },
       },
       {
-        conclusion: { zh: '系列视觉与 CIS 规范治理', en: 'CIS & Multi-Line Governance' },
+        conclusion: { zh: '系列视觉规范锁死多厂牌一致性', en: 'Series Visual Standards Across Vendors' },
         evidence: {
-          zh: '输出 12 章节年度品牌总纲与 CIS 手册，沉淀品牌十大印记与跨部门审校模板，守住多品类长期一致性。',
-          en: 'Authored 12-chapter brand CIS and QA templates sustaining identity coherence across security, pet & imaging lines.',
+          zh: '以「品牌十大印记 + CIS 校验 + 统一 Brief」定义色彩、字阶、构图与卖点层级，双品牌五品类在不同供应商手里仍产出同一种视觉语言。',
+          en: 'Defined color, type scale, framing & claim hierarchy via Top-10 Brand Signatures + CIS + Unified Brief so external vendors deliver one cohesive language.',
         },
       },
     ],
     deliverables: {
-      zh: 'ID 爆炸图/渲染 · 宣发 KV（103 张） · 外观/功能片（17 支） · 东南亚/欧洲 OOH · 系列 CIS 规范',
-      en: 'ID Renders · Hero KVs (103) · Feature Films (17) · SEA/EU OOH · Series CIS Guidelines',
+      zh: 'KV（103 张） · ID 图与 3D 渲染 · TVC/外观/功能视频（17 支） · 产品图赏与预热 · 国内/Global 物料包 · 系列 CIS 规范',
+      en: 'Hero KVs (103) · 3D ID Renders · TVCs & Feature Films (17) · Galleries & Teasers · CN/Global Packs · Series CIS',
     },
     evidenceLinks: [
       {
@@ -105,115 +105,53 @@ const CAPABILITY_TABS: CapabilityTabItem[] = [
     ],
   },
   {
-    id: 'strategy-roi',
+    id: 'ecosystem-longtail',
     index: '02',
-    tabLabel: { zh: '策略与转化 ROI', en: 'Strategy & ROI' },
-    tabSub: { zh: '六维复盘 · 降本提效', en: 'Audits · Cost Reuse' },
-    relatedCaseId: '70mai-a810-m800',
+    tabLabel: { zh: '体系拉通与长尾', en: 'System & Long-Tail' },
+    tabSub: { zh: '93.37 评分 · 20+ 常规', en: '93.37 QA · 20+ Core' },
+    relatedCaseId: 'xiaomi-doorbell-4',
     headline: {
-      zh: '用六维转化复盘与 3D 模块复用，让好创意直接贡献商业转化',
-      en: '6-Dim Friction Audits & Modular 3D Reuse Driving Audited ROI',
+      zh: '体系内五道审核一次过审（93.37 分），并模块化承接 20+ 长尾新品',
+      en: '93.37 First-Pass System QA & Modular Ops for 20+ Long-Tail SKUs',
     },
     positioning: {
-      zh: '拒绝“发完即结束”：围绕「能演示 vs 能承诺」拆解详情页摩擦与舆情归因，直接拉升电商转化并压缩重复制作预算。',
-      en: 'Closed the creative-to-commerce loop via friction audits, Meltwater tracking, and 3D scene reuse.',
+      zh: '既能在小米生态链严苛的多方评审体系内跑通 S 级新品闭环，又能用模块化物料包与模板化 Brief 托住日常 20+ 常规款，把高阶创意资源留给旗舰。',
+      en: 'Pairs 93.37 first-pass compliance inside Xiaomi’s 5-gate review system with templated modular briefs covering 20+ regular SKUs.',
     },
-    keyMetric: { zh: '+269.85%', en: '+269.85%' },
-    keyMetricLabel: { zh: 'A810 Pro 京东转化率跃升', en: 'A810 Pro JD Conversion Lift' },
-    visualSrc: './assets/aistudio/image_2017c109.png',
+    keyMetric: { zh: '交付评分 93.37 · 20+ 长尾', en: '93.37 Score · 20+ SKUs' },
+    keyMetricLabel: { zh: '拾柴五道审核一次过审', en: 'First-Pass 5-Gate Sign-Off' },
+    visualSrc: './assets/aistudio/image_64cb76c8.png',
     visualCaption: {
-      zh: '70mai A810 4K 实拍视觉 · 反哺 A810 Pro 首月京东转化达 5.03%',
-      en: '70mai A810 visual proof powering A810 Pro 5.03% JD launch conversion',
-    },
-    visualTone: 'dark',
-    points: [
-      {
-        conclusion: { zh: 'A810 Pro 转化率翻倍跃升', en: 'Audited E-Commerce Conversion Lift' },
-        evidence: {
-          zh: '修复原片外链、双录预期与双口径报价 3 处摩擦，首月拉动京东转化 5.03%（+269.85%）、天猫 +115.63%、跳出 -18.20%。',
-          en: 'Fixed 3 PDP friction points, lifting JD conversion to 5.03% (+269.85%), Tmall +115.63% & bounce -18.20%.',
-        },
-      },
-      {
-        conclusion: { zh: '1.3× 预算完成双旗舰齐发', en: '1.3x Budget Twin-Flagship Delivery' },
-        evidence: {
-          zh: '在门铃 4 / 4 Pro 建立模块化光影与 3D 镜头分层复用，仅用单品 1.3× 预算交付双机全套视觉、视频与包材。',
-          en: 'Shared core lighting and 3D scenes across Doorbell 4 / 4 Pro to ship full twin kits on 1.3x single-SKU spend.',
-        },
-      },
-      {
-        conclusion: { zh: 'Meltwater 月度声量归因', en: 'Meltwater SOV Attribution Loop' },
-        evidence: {
-          zh: '采购并落地 Meltwater 舆情监测与什么值得买复盘（年采 52.2 万），按月追踪声量、情感与媒体层级产出。',
-          en: 'Deployed Meltwater monthly SOV/sentiment tracking and SMZDM audits (522K RMB annual buy).',
-        },
-      },
-    ],
-    deliverables: {
-      zh: 'A810 六维转化复盘 · 3D 模块化复用规范 · Meltwater 声量监测 · BOM 四维定价模型',
-      en: 'A810 6-Dim Audit · Modular 3D SOP · Meltwater Attribution · 4-Factor Margin Model',
-    },
-    evidenceLinks: [
-      {
-        label: { zh: 'A810 完整 GTM 复盘', en: 'A810 GTM Post-Mortem' },
-        url: PORTFOLIO_URLS.productPlanning,
-        meta: { zh: '策略实证', en: 'GTM Proof' },
-      },
-      {
-        label: { zh: '年度策略与风控体系', en: 'Annual Strategy & SOP' },
-        url: PORTFOLIO_URLS.marketingStrategy,
-        meta: { zh: '策略总纲', en: 'Framework' },
-      },
-    ],
-  },
-  {
-    id: 'vendor-dri',
-    index: '03',
-    tabLabel: { zh: '供应商熔断风控', en: 'Vendor & DRI' },
-    tabSub: { zh: '300万+ · 10+ 厂牌', en: '3M+ · 10+ Studios' },
-    relatedCaseId: 'xiaomi-bw500',
-    headline: {
-      zh: '单品 300 万+ 预算统筹 10+ 供应商，高压并发下的熔断交付力',
-      en: '3M+ RMB Budgets & 10+ Vendors with Circuit-Breaker Governance',
-    },
-    positioning: {
-      zh: '作为单一责任接口（DRI）拉通小米项目组、宣发、产研、BGC 合规与外部厂牌，在压期与质量红灯下稳态止损。',
-      en: 'Single-point DRI bridging product, R&D, BGC compliance & 10+ studios across high-pressure concurrent launches.',
-    },
-    keyMetric: { zh: '300万+ · 4 品并发', en: '3M+ · 4 Concurrent' },
-    keyMetricLabel: { zh: '高优先级零延误交付', en: 'Zero-Slip Crunch Delivery' },
-    visualSrc: './assets/aistudio/image_5eec116c.png',
-    visualCaption: {
-      zh: '小米室外摄像机 BW500 · 熔断换商后国内与 Global 一次过审',
-      en: 'Xiaomi BW500 — first-pass CN & Global sign-off after Tier-1 vendor failover',
+      zh: '小米智能门铃 4 Pro · 先定 5 秒记忆卖点，再走通拾柴五道审核一次过审',
+      en: 'Xiaomi Doorbell 4 Pro — 5s hook translated through 5-gate first-pass QA',
     },
     visualTone: 'light',
     points: [
       {
-        conclusion: { zh: 'BW500 全球双线熔断换商', en: 'BW500 Strategic Vendor Failover' },
+        conclusion: { zh: '独立闭环小米「拾柴」五道审核', en: 'Independent 5-Gate Ecosystem Review Loop' },
         evidence: {
-          zh: '4 品并发中途接盘且窗口提前 1 个月，识别材质渲染红灯后果断切换一级供应商并直连小米审核端一次过审。',
-          en: 'Inherited mid-cycle with 1-month pull-in; triggered Tier-1 failover for first-pass CN & Global Xiaomi audit sign-off.',
+          zh: '打通「白皮书 → 文案框架 → 3D/图素 → 精修 → 综管部定版 → 设计/技术/法务/安全/上市五道审核」，按 TTM 上市前 90→30 天倒排，物料一次过审、交付评分达 93.37。',
+          en: 'Ran end-to-end Xiaomi Shichai reviews (whitepaper → copy → 3D → retouch → Design/Tech/Legal/Safety/Launch gates) on a T-90→T-30 cadence with 93.37 QA score.',
         },
       },
       {
-        conclusion: { zh: '门铃 W1–W8 压期与包材兜底', en: 'Doorbell W1–W8 Pull-In Defense' },
+        conclusion: { zh: '5 秒购买理由驱动 S 级五款爆品', en: 'Single-Line Hooks Across 5 S-Tier Cameras' },
         evidence: {
-          zh: '上市前移 1 个月且新增全套高清印刷包材，前置投入专项视觉人力与周级里程碑卡位，稳守众筹节点。',
-          en: 'Absorbed a 1-month launch pull-in plus full print packaging deliverables via front-loaded weekly milestone gates.',
+          zh: '门铃 4/4 Pro 提炼「门前 + 地面快递死角」5 秒阶梯卖点，喂食器锁定「碗上 0 盲区」；覆盖小米摄像头 S 级 5 款（BW300 / BW400 Pro / BW500 / 智能猫眼 2 / 门铃 4·4 Pro）及宠物线。',
+          en: 'Distilled doorway+parcel blind-spot hooks for Doorbell 4/4 Pro and zero-blind-spot bowl cam for Pet Feeder across 5 S-tier Xiaomi cameras & pet lines.',
         },
       },
       {
-        conclusion: { zh: '米家宠物跨春节 3 个月守线', en: 'Mijia Pet CNY Shutdown Sprint' },
+        conclusion: { zh: '非重点与 20+ 长尾新品模板化分流', en: 'Templated Modular Ops for 20+ Core SKUs' },
         evidence: {
-          zh: '拉通小米云端 PM、初代工厂与客服跨停工期冲刺，锁死“碗上黄金俯拍 0 盲区”差异化主视觉破局白牌竞争。',
-          en: 'Aligned Xiaomi PMs, OEM factory & support across CNY shutdowns with differentiated overhead bowl-cam visuals.',
+          zh: 'S 级之外同步支撑 20+ 款常规与在售新品，建立模块化物料包与模板化 Brief 派单机制，稳住日常上新节奏且不挤占旗舰创意人力与预算。',
+          en: 'Supported 20+ regular & sustaining SKUs via modular asset packs and templated briefs—protecting flagship creative bandwidth.',
         },
       },
     ],
     deliverables: {
-      zh: 'W1–W8 排期甘特 · 供应商熔断替换预案 · 10+ 厂牌验收规范 · 国内 / Global 双线审核清单',
-      en: 'W1–W8 Master Gantt · Vendor Failover Playbook · 10+ Studio QA Specs · CN/Global Audit List',
+      zh: '拾柴系统五道审核闭环 · 一张跨部门统一 Brief · 20+ 长尾模块化物料包 · 小米摄像头 S 级 5 款全案',
+      en: '5-Gate Audit Loop · Unified Cross-Team Brief · 20+ Long-Tail Modular Packs · 5 S-Tier Camera Kits',
     },
     evidenceLinks: [
       {
@@ -229,181 +167,243 @@ const CAPABILITY_TABS: CapabilityTabItem[] = [
     ],
   },
   {
-    id: 'crossover-ip',
-    index: '04',
-    tabLabel: { zh: '跨界事件与 IP', en: 'Events & IP' },
-    tabSub: { zh: '6,000万+ PV · 置换', en: '60M+ PV · Barter' },
-    relatedCaseId: '70mai-a810-m800',
+    id: 'sop-vendor',
+    index: '03',
+    tabLabel: { zh: '120天SOP与供商', en: '120d SOP & Vendors' },
+    tabSub: { zh: '5分制 · 熔断 · 17.5万', en: '5-Pt Tier · Failover' },
+    relatedCaseId: 'xiaomi-bw500',
     headline: {
-      zh: '用艺术跨界、长途实证与零现金置换，低成本撬动现象级声量',
-      en: 'Art Co-Creations, Road Proof & Zero-Cash Barter at Scale',
+      zh: '上市前 120 天 SOP × 双轨选商与熔断换商，高压并发稳态交付',
+      en: 'T-120 Launch SOP, Dual-Track Vendor Tiering & Failover Governance',
     },
     positioning: {
-      zh: '打破硬件参数自嗨：联动纪实摄影大师、科技大媒、体育赛事与平台级资源置换，把硬核影像做成品牌文化事件。',
-      en: 'Paired documentary masters, tech media, marathons & zero-cash retail barter to turn hardware specs into cultural buzz.',
+      zh: '拉通小米综管部 / ID / 研发 / 法务 + 内部三维 + 外部 10+ 供应商；单品最高预算 300 万+，兼具 X800 极简控本与 BW500 压期熔断救场实绩。',
+      en: 'Aligned Xiaomi management, ID, R&D, legal, internal 3D & 10+ studios—combining 3M+ RMB scale with 175K lean delivery and crisis failover.',
     },
-    keyMetric: { zh: '6,000万+ PV', en: '60M+ PV' },
-    keyMetricLabel: { zh: 'A810 跨界影像合作声量', en: 'A810 Co-Branded Reach' },
-    visualSrc: './assets/aistudio/a810-photography-cropped.webp',
+    keyMetric: { zh: '120天 SOP · 17.5万控本', en: 'T-120 SOP · 175K Lean' },
+    keyMetricLabel: { zh: '10+ 供应商 5 分制分档与熔断', en: '10+ Vendors · 5-Pt Tier & Failover' },
+    visualSrc: './assets/aistudio/image_5eec116c.png',
     visualCaption: {
-      zh: 'A810 × 中关村在线《南疆行》6,000km 实测 · 6,000 万+ PV',
-      en: 'A810 × ZOL 6,000km Southern Xinjiang road proof — 60M+ PV',
-    },
-    visualTone: 'dark',
-    points: [
-      {
-        conclusion: { zh: '大师背书与 6,000km 实证破圈', en: 'Artistic Authority & Road Proof' },
-        evidence: {
-          zh: '联动摄影师陈荣辉、影像上海艺博会、ZOL《南疆行》（6,000 万+ PV）与数字尾巴 M800《云南》（400 万+ PV）。',
-          en: 'Partnered with Chen Ronghui, Photofairs Shanghai, ZOL (60M+ PV) & DGtle Yunnan Journey (4M+ PV).',
-        },
-      },
-      {
-        conclusion: { zh: '2 万元产品置换 320 家门店', en: '20K-for-320-Store Zero-Cash Barter' },
-        evidence: {
-          zh: '零媒介现金以 2 万元产品置换携程会员日首席合作、APP 全端曝光及北京 120 家 + 上海 200 家门店广告机。',
-          en: 'Traded 20K RMB stock for Ctrip Member Day chief partner app takeovers + 320 Beijing/Shanghai store screens.',
-        },
-      },
-      {
-        conclusion: { zh: 'MaiX IP 资产与上海半马植入', en: 'MaiX Brand IP & Marathon Activation' },
-        evidence: {
-          zh: '0–1 孵化星际小熊 MaiX 3D 规范、定制硬件与动画短片，并落地 70 迈 × 上海半马医疗骑行队官方合作。',
-          en: 'Built MaiX character IP across 3D, animated film & custom hardware alongside Shanghai Half Marathon partnership.',
-        },
-      },
-    ],
-    deliverables: {
-      zh: '《南疆行》/《云南》联创专题 · 影像上海艺博会展陈 · 携程 320 门店置换 · MaiX IP 资产与短片',
-      en: 'Co-Branded Road Films · Photofairs Exhibit · Ctrip 320-Store Barter · MaiX IP & Film',
-    },
-    evidenceLinks: [
-      {
-        label: { zh: '联合宣发专题案卷', en: 'Co-Branded Campaign Proof' },
-        url: PORTFOLIO_URLS.jointPromotion,
-        meta: { zh: '跨界破圈', en: 'Events' },
-      },
-      {
-        label: { zh: 'MaiX IP 营销与短片', en: 'MaiX IP Marketing' },
-        url: PORTFOLIO_URLS.ipMarketing,
-        meta: { zh: '品牌 IP', en: 'Brand IP' },
-      },
-    ],
-  },
-  {
-    id: '4a-film-pitch',
-    index: '05',
-    tabLabel: { zh: '4A 影视与提案', en: '4A Film & Pitch' },
-    tabSub: { zh: '30+ 竞标 · 明星 TVC', en: '30+ Pitches · TVCs' },
-    relatedCaseId: '70mai-a810-m800',
-    headline: {
-      zh: '30+ 4A 现场比稿与明星/精密 B2B 影视制片底盘',
-      en: '30+ Live 4A Pitch Wins & Celebrity / Precision B2B TVC Craft',
-    },
-    positioning: {
-      zh: '兼具 4A 面向大客户高层的现场竞标说服力，与从 15 秒记忆钩子、三维分镜到导演片场协同的全流程制片功底。',
-      en: 'Agency-honed live pitching paired with 15-second commercial hooks, 3D storyboarding, and on-set director supervision.',
-    },
-    keyMetric: { zh: '30+ 项目 · 17 支精选片', en: '30+ Pitches · 17 Films' },
-    keyMetricLabel: { zh: '跨快消/明星/医疗/重工', en: 'FMCG · Celebrity · B2B' },
-    visualSrc: `${PORTFOLIO_BASE}/projects/video-tvc/curated/sf-sprint-cover-1120.webp`,
-    visualCaption: {
-      zh: '顺丰同城 × 苏炳添 15s 体育跨界 TVC · 15 秒极速心智钩子',
-      en: 'SF Intra-City × Su Bingtian 15s commercial — instant speed hook',
-    },
-    visualTone: 'dark',
-    points: [
-      {
-        conclusion: { zh: '国民明星 15s 强记忆钩子', en: 'National Celebrity Commercial Hooks' },
-        evidence: {
-          zh: '服务顺丰同城（苏炳添 15s）与德业家电（海清），完成从现场比稿中标、脚本深化到导演制片片场协同。',
-          en: 'Delivered SF Express (Su Bingtian 15s) and Deye (Hai Qing) from live pitch win through set supervision.',
-        },
-      },
-      {
-        conclusion: { zh: '精密医疗与大国重工 B2B 转译', en: 'Precision Healthcare & B2B Film Craft' },
-        evidence: {
-          zh: '操盘西门子超声仪器、中联重科、中远海运、联合利华等头部品牌影片，擅长将晦涩工程原理视觉化转译。',
-          en: 'Translated technical authority into compelling film stories for Siemens Ultrasound, Zoomlion, COSCO & Unilever.',
-        },
-      },
-      {
-        conclusion: { zh: '三维视效分镜与高层提案', en: '3D CGI Storyboarding & C-Suite Pitches' },
-        evidence: {
-          zh: '凡拓数创期主导万科、中建、碧桂园等大型数字影片解说词与三维分镜，打牢镜头语言与高管提案底盘。',
-          en: 'Authored 3D CGI scripts and C-suite pitch decks for Vanke, CSCEC & OCT during Frontop tenure.',
-        },
-      },
-    ],
-    deliverables: {
-      zh: '4A 比稿提案脚本 · 15s 明星 TVC · 精密医疗/重工宣传片 · 三维分镜与片场监制',
-      en: '4A Pitch Decks · 15s Celebrity TVCs · B2B Precision Films · 3D Storyboards & Shoot QA',
-    },
-    evidenceLinks: [
-      {
-        label: { zh: '站内直看顺丰/德业 TVC', en: 'Watch SF & Deye Inline' },
-        url: '#screening',
-        meta: { zh: '站内播放', en: 'Inline' },
-      },
-      {
-        label: { zh: '浏览 17 支 TVC 成片库', en: 'Open 17-Film Archive' },
-        url: PORTFOLIO_URLS.videoTvc,
-        meta: { zh: '成片库', en: 'Reel' },
-      },
-    ],
-  },
-  {
-    id: 'ai-workflow',
-    index: '06',
-    tabLabel: { zh: 'AI 原生工作流', en: 'AI Workflow' },
-    tabSub: { zh: '预演 · Vibe Coding', en: 'Pre-Viz · Prototypes' },
-    relatedCaseId: '70mai-a810-m800',
-    headline: {
-      zh: '三步 AI 原生工作流：把数周创意沟通压缩为天级可视化原型',
-      en: '3-Step AI Workflow Compressing Alignment from Weeks to Days',
-    },
-    positioning: {
-      zh: '将大模型策略压测、AI 图像/视频前置预演与 Codex/Vibe Coding 活原型融入日常上市统筹，显著降低供应商返工。',
-      en: 'Integrates LLM messaging tests, AI OOH/TVC pre-viz, and Vibe Coding interactive prototypes into daily launch direction.',
-    },
-    keyMetric: { zh: '天级活原型 · 3 步闭环', en: 'Same-Day Live Demos' },
-    keyMetricLabel: { zh: '策略压测 → 预演 → 交互验证', en: 'Test → Pre-Viz → Prototype' },
-    visualSrc: `${PORTFOLIO_BASE}/projects/brand-website/images/x200-and-4k-gallery.preview.webp`,
-    visualCaption: {
-      zh: '从官网信息架构到下方交互式上市研究工作台，用活原型拉齐评审共识',
-      en: 'From 4K web IA to the interactive launch workbench below — aligning teams with live prototypes',
+      zh: '小米室外摄像机 BW500 · 3D 红灯果断熔断换商，国内 + Global 一次过审',
+      en: 'Xiaomi BW500 — Tier-1 vendor failover achieving first-pass CN & Global sign-off',
     },
     visualTone: 'light',
     points: [
       {
-        conclusion: { zh: '多模型策略拆解与主张压测', en: 'Multi-LLM Messaging Stress-Tests' },
+        conclusion: { zh: '上市前 120 天节点 SOP 流程再造', en: 'T-120 Milestone SOP & Unified Intake' },
         evidence: {
-          zh: '混用 Claude / ChatGPT / Gemini 加速行业研报速读、电商评价区卡点聚类与多版本核心卖点压力测试。',
-          en: 'Uses Claude, ChatGPT & Gemini for research synthesis, review-friction clustering & rapid claim stress-testing.',
+          zh: '将「资料对接—卖点梳理—策划案—设计/拍摄/三维—审校—上线」拆成上市前 120 天节点 SOP，输出覆盖内外部设计、电商、采购、法务的统一需求单，把多轮返工压成一次过。',
+          en: 'Structured T-120 launch SOP with one unified brief across internal/external design, e-commerce, procurement & legal—cutting multi-round rework.',
         },
       },
       {
-        conclusion: { zh: 'AI 大屏与 TVC 分镜前置预演', en: 'AI OOH & TVC Keyframe Pre-Viz' },
+        conclusion: { zh: '双轨建库分档与 X800 高性价比标杆', en: '5-Point Vendor Library & X800 175K Proof' },
         evidence: {
-          zh: '在正式棚拍与供应商打样前直出户外大屏氛围图、文创概念图与动态分镜，提前锁死审美方向减少沟通折损。',
-          en: 'Produces OOH moodboards and TVC keyframes pre-shoot so studios align visually before production spend.',
+          zh: '自建图素/三维/视频/媒介资源库，按专长、价位与 5 分制评分分档，并在小米名录外持续扩充优质新商；X800 仅用 17.5 万完成 18 张图素 + 4 条短片 + 双详情页。',
+          en: 'Built a 5-point tiered vendor pool across CGI/film/graphic beyond the default roster; delivered X800 (18 renders + 4 films + 2 PDPs) for 175K RMB.',
         },
       },
       {
-        conclusion: { zh: 'Vibe Coding 天级交付可交互工具', en: 'Vibe Coding Interactive Deliverables' },
+        conclusion: { zh: 'BW500 压期熔断换商一次通过双线验收', en: 'BW500 Crunch Failover for CN + Global QA' },
         evidence: {
-          zh: '独立将旗舰发布研究笔记、上市物料清单、视觉验收表与供应商比价模板构建为可操作交互工作台（见下节）。',
-          en: 'Built interactive BOM, Visual QA & vendor bid scoring tools (see next section) using Codex/Vibe Coding.',
+          zh: '上市倒计时高压下原供应商 3D 渲染未过平台标准，果断直连平台方触发熔断换商并重排节点，最终按期一次通过国内众筹 + 海外 Global 多轮评审。',
+          en: 'Triggered Tier-1 vendor failover when legacy 3D failed platform standards under crunch—passing both CN crowdfunding and Global audits on schedule.',
         },
       },
     ],
     deliverables: {
-      zh: 'AI 竞品与差评聚类报告 · AI 预演分镜与氛围图 · Vibe Coding 交互原型与标准化工具台',
-      en: 'AI Review Audits · AI Pre-Viz Keyframes · Vibe Coding Live Launch Workbench',
+      zh: '上市前 120 天 SOP 节点表 · 跨部门统一需求单 · 供应商 5 分制比价分档库 · 熔断换商风控预案',
+      en: 'T-120 Launch SOP · Unified Brief Template · 5-Point Vendor Bid Matrix · Failover Playbook',
     },
     evidenceLinks: [
       {
-        label: { zh: '体验下方上市工作台', en: 'Try Launch Workbench Below' },
+        label: { zh: '体验下方比价与验收工作台', en: 'Try Bid & QA Workbench Below' },
+        url: '#launch-study',
+        meta: { zh: '交互模板', en: 'Workbench' },
+      },
+      {
+        label: { zh: '年度策略与风控体系', en: 'Annual Strategy & SOP' },
+        url: PORTFOLIO_URLS.marketingStrategy,
+        meta: { zh: '流程总纲', en: 'SOP' },
+      },
+    ],
+  },
+  {
+    id: 'roi-attribution',
+    index: '04',
+    tabLabel: { zh: '转化 ROI 与声量', en: 'ROI & Brand Health' },
+    tabSub: { zh: '+269.85% · 1.44%敏感', en: '+269.85% · 1.44% Neg' },
+    relatedCaseId: '70mai-a810-m800',
+    headline: {
+      zh: '用六维转化复盘、3D 模块复用与声量监测，让创意直接兑现 ROI',
+      en: '6-Dim Friction Audits, 3D Reuse & Meltwater Tracking Driving ROI',
+    },
+    positioning: {
+      zh: '拒绝“上线即结束”：围绕先行/滞后指标拆解用户转化摩擦，同步用模块化复用压低边际预算，并用 Meltwater 追踪品牌声量健康度。',
+      en: 'Links creative decisions to audited conversion metrics, 1.3x modular budget reuse, and Meltwater brand-health benchmarks.',
+    },
+    keyMetric: { zh: '+269.85% · 1.3× 复用', en: '+269.85% · 1.3x Reuse' },
+    keyMetricLabel: { zh: '京东转化跃升 · 敏感声量仅 1.44%', en: 'JD Conversion Lift · 1.44% Sentiment' },
+    visualSrc: './assets/aistudio/image_2017c109.png',
+    visualCaption: {
+      zh: '70mai A810 4K 实拍视觉 · 六维复盘反哺 A810 Pro 京东首月转化 5.03%',
+      en: '70mai A810 visual proof — post-mortem drove 5.03% JD conversion on A810 Pro',
+    },
+    visualTone: 'dark',
+    points: [
+      {
+        conclusion: { zh: 'A810 Pro 首月转化翻倍跃升', en: 'A810 Pro Audited E-Commerce Lift' },
+        evidence: {
+          zh: '修复原片外链、双录预期与双口径报价 3 处转化摩擦，首月拉动京东转化达 5.03%（+269.85%）、天猫 2.76%（+115.63%）、跳出率降至 49.16%（-18.20%）。',
+          en: 'Fixed 3 PDP friction points, lifting JD conversion to 5.03% (+269.85%), Tmall to 2.76% (+115.63%), and cutting bounce rate -18.20%.',
+        },
+      },
+      {
+        conclusion: { zh: '1.3× 预算完成门铃双旗舰齐发', en: '1.3x Budget Twin-Flagship Delivery' },
+        evidence: {
+          zh: '在智能门铃 4 / 4 Pro 搭建模块化光影与 3D 镜头分层复用规范，仅用单品 1.3× 预算按期交付双机全套 KV、视频、商详与新增高清印刷包材。',
+          en: 'Shared lighting rigs and modular 3D scenes across Doorbell 4 / 4 Pro to ship full twin kits plus print packaging on 1.3x single-SKU budget.',
+        },
+      },
+      {
+        conclusion: { zh: 'Meltwater 声量监测优于头部竞品', en: 'Meltwater SOV & Sentiment Benchmark' },
+        evidence: {
+          zh: '落地 Meltwater 舆情监测体系，2022 年品牌声量达 19.6 万条、敏感占比低至 1.44%（显著低于竞品 360 的 3.46%），形成可复盘的品牌健康原档。',
+          en: 'Deployed Meltwater monitoring: 196K annual mentions in 2022 with only 1.44% negative sentiment (vs. 3.46% for competitor 360).',
+        },
+      },
+    ],
+    deliverables: {
+      zh: '六维复盘表 · 先行/滞后指标口径 · 3D 模块化复用规范 · Meltwater 声量监测面板',
+      en: '6-Dim Audit Sheet · Leading/Lagging KPIs · Modular 3D SOP · Meltwater SOV Dashboard',
+    },
+    evidenceLinks: [
+      {
+        label: { zh: 'A810 完整 GTM 复盘', en: 'A810 GTM Post-Mortem' },
+        url: PORTFOLIO_URLS.productPlanning,
+        meta: { zh: '策略实证', en: 'GTM Proof' },
+      },
+      {
+        label: { zh: '年度策略与声量复盘', en: 'Strategy & SOV Audits' },
+        url: PORTFOLIO_URLS.marketingStrategy,
+        meta: { zh: '数据原档', en: 'Metrics' },
+      },
+    ],
+  },
+  {
+    id: 'crossover-4a',
+    index: '05',
+    tabLabel: { zh: '跨界事件与4A影视', en: 'Events & 4A Film' },
+    tabSub: { zh: '1亿+曝光 · 30+比稿', en: '100M+ · 30+ Pitches' },
+    relatedCaseId: '70mai-a810-m800',
+    headline: {
+      zh: '全年 1 亿+ 曝光的硬件大事件 × 4A 30+ 场明星与重工影视底盘',
+      en: '100M+ Reach Hardware Events × 30+ 4A Celebrity & B2B Films',
+    },
+    positioning: {
+      zh: '既有把 4K 夜视讲成公路美学并做到行业 4K 销量第一的大事件操盘力，也有 4A 时期从现场比稿、脚本分镜到央视投放与片场跟组的完整影视功底。',
+      en: 'Combines category-#1 hardware cultural campaigns with agency-honed live pitching, scripting, storyboarding, and TVC set supervision.',
+    },
+    keyMetric: { zh: '1亿+ 曝光 · 30+ 比稿', en: '100M+ Reach · 30+ Pitches' },
+    keyMetricLabel: { zh: '行业 4K 销量第一 · 17 支成片', en: '#1 4K Category Sales · 17 Films' },
+    visualSrc: './assets/aistudio/sf-sprint-cover-hd.webp',
+    visualCaption: {
+      zh: '顺丰同城 × 苏炳添 15s 品牌 TVC · 4A 现场比稿至成片交付代表作',
+      en: 'SF Intra-City × Su Bingtian 15s TVC — 4A pitch-to-delivery benchmark',
+    },
+    visualTone: 'dark',
+    points: [
+      {
+        conclusion: { zh: 'A810 全年曝光 1 亿+ 与 6,000 万+ PV 实测', en: '100M+ Annual Reach & #1 4K Sales' },
+        evidence: {
+          zh: 'A810 × 陈荣辉《南疆行》6,000km 同场景实测联动国家地理与影像上海艺博会，联合宣发 6,000 万+ PV、上市首期行业 4K 销量第一；M800《云南色彩之旅》400 万+ PV。',
+          en: 'A810 × Chen Ronghui 6,000km proof + National Geographic & Photofairs drove 60M+ PV and #1 initial 4K category sales; M800 Yunnan reached 4M+ PV.',
+        },
+      },
+      {
+        conclusion: { zh: '2 万置换携程 320 家门店 + MaiX IP 0→1', en: '20K Ctrip 320-Store Barter & MaiX IP' },
+        evidence: {
+          zh: '携程会员日以 2 万元产品置换「首席合作品牌」，换回 APP 冠名 2 天、双端 banner 与京沪 320 家门店广告机；同步从 0→1 打造 MaiX 角色世界观、2D/3D 规范、动画短片与三阶段快闪。',
+          en: 'Traded 20K RMB stock for Ctrip 2-day app naming + 320 Beijing/Shanghai store screens; built MaiX character IP across 2D/3D, film & pop-ups.',
+        },
+      },
+      {
+        conclusion: { zh: '4A 30+ 比稿与央视 / 宝马展硬核成片', en: '30+ 4A Pitches, CCTV TVCs & B2B Films' },
+        evidence: {
+          zh: '完整走通「提案—脚本—分镜—跟组—后期」，交付顺丰 × 苏炳添 15s、德业 × 海清 TVC（央视等平台投放）、联合利华力士/奥妙，及西门子超声、中联重科（上海宝马展首发）、中远海运。',
+          en: 'Delivered SF × Su Bingtian 15s, Deye × Hai Qing (CCTV broadcast), Unilever Lux/OMO, Siemens Ultrasound, Zoomlion (bauma China debut) & COSCO.',
+        },
+      },
+    ],
+    deliverables: {
+      zh: '《南疆行》/《云南》联创专题 · 携程 320 店置换 · MaiX IP 0→1 · 4A 明星/央视 TVC 与 B2B 宣传片',
+      en: 'Co-Branded Road Films · Ctrip 320-Store Barter · MaiX IP · Celebrity/CCTV TVCs & B2B Films',
+    },
+    evidenceLinks: [
+      {
+        label: { zh: '站内直看 7 支精选影片', en: 'Watch 7 Curated Films Inline' },
+        url: '#screening',
+        meta: { zh: '站内播放', en: 'Inline' },
+      },
+      {
+        label: { zh: '联合宣发与 MaiX IP 案卷', en: 'Events & MaiX IP Proof' },
+        url: PORTFOLIO_URLS.jointPromotion,
+        meta: { zh: '跨界实证', en: 'Events' },
+      },
+    ],
+  },
+  {
+    id: 'pitch-en-ai',
+    index: '06',
+    tabLabel: { zh: '提案 × 英语 × AI', en: 'Pitch · EN · AI' },
+    tabSub: { zh: '立项 · 双语 · AI 演示', en: 'C-Suite · EN · AI' },
+    relatedCaseId: '70mai-a810-m800',
+    headline: {
+      zh: '高层提案立项 × 英语工作语言 × AI 快速产出可演示方案',
+      en: 'Executive Pitching × Working English × Rapid AI Pitch Demos',
+    },
+    positioning: {
+      zh: '既能向管理层提报年度策略与创意方向推动立项、用英文 Brief 对接东南亚/欧洲市场，也已将大模型工具链跑通至脚本、AI 搜索与可交互演示页面制作。',
+      en: 'Pitches annual creative direction to leadership, writes English briefs/guidelines for SEA & Europe, and applies LLMs to scripts, AI search & clickable web demos.',
+    },
+    keyMetric: { zh: '双语输出 · 快速出方案', en: 'CN/EN · Rapid AI Demos' },
+    keyMetricLabel: { zh: 'Claude / Gemini / Codex / 千问', en: 'Claude · Gemini · Codex · Qwen' },
+    visualSrc: `${PORTFOLIO_BASE}/projects/brand-website/images/x200-and-4k-gallery.preview.webp`,
+    visualCaption: {
+      zh: '从 4K 品牌官网到下方可操作上市工作台，用直观演示页替代外包首轮漫长沟通',
+      en: 'From 4K brand web hub to the interactive launch workbench below — replacing first-round agency loops',
+    },
+    visualTone: 'light',
+    points: [
+      {
+        conclusion: { zh: '年度策略向上提报与跨团队立项', en: 'Executive Strategy Pitching & Buy-In' },
+        evidence: {
+          zh: '独立撰写年度品牌与上市创意总纲，面向管理层与大客户高层做现场提案并推动资源立项，贯通 4A 竞标表达力与甲方 ROI 经营视角。',
+          en: 'Pitched annual brand strategy and launch directions to executives to secure budget sign-off, pairing 4A storytelling with in-house ROI rigor.',
+        },
+      },
+      {
+        conclusion: { zh: '英语工作语言与 SEA / 欧洲规范输出', en: 'Working English for SEA & EU Rollouts' },
+        evidence: {
+          zh: '中文母语，英语可作为工作语言；直接编写英文 Brief、Global 视觉规范与双语商详框架，顺畅协同东南亚、欧洲区域落地与海外用户实测回改。',
+          en: 'Native Chinese & working English; authors English briefs, Global visual guidelines & bilingual PDPs for SEA/EU markets.',
+        },
+      },
+      {
+        conclusion: { zh: 'AI 工具链落地脚本、搜索与演示页', en: 'AI Toolchain in Scripts, Search & Demos' },
+        evidence: {
+          zh: '实战组合 Claude / Gemini / Codex / 千问，1–2 天即可完成物料清单、脚本分镜、可点击提案页与 AI 辅助审校，省去外包首轮等待并沉淀可操作工作台（见第 04 节）。',
+          en: 'Combines Claude, Gemini, Codex & Qwen to ship BOMs, storyboards, AI-search copy, QA checks & clickable demos in 1–2 days (see Section 04).',
+        },
+      },
+    ],
+    deliverables: {
+      zh: '年度高层提案总纲 · 英文 Brief 与海外规范 · AI 脚本/搜索/辅助审校流 · 可交互上市工作台',
+      en: 'Executive Strategy Decks · English Briefs & Guides · AI Script/QA Pipeline · Interactive Workbench',
+    },
+    evidenceLinks: [
+      {
+        label: { zh: '体验下方上市研究工作台', en: 'Try Launch Workbench Below' },
         url: '#launch-study',
         meta: { zh: '交互模型', en: 'Interactive' },
       },
@@ -441,13 +441,13 @@ export function JdAlignmentSection({
             <h2 className="mt-2.5 text-[clamp(1.75rem,3vw,2.55rem)] font-extrabold leading-[1.18] tracking-[-0.03em] text-[#12151C]">
               {lang === 'zh' ? (
                 <>
-                  全球上市创意物料的
-                  <span className="text-[#D4830A]">六维交付能力</span>
+                  全球上市创意物料与
+                  <span className="text-[#D4830A]">生产管理六维匹配</span>
                 </>
               ) : (
                 <>
-                  Six-Dimension Delivery for{' '}
-                  <span className="text-[#D4830A]">Global Launch Creatives</span>
+                  Six-Pillar Fit for{' '}
+                  <span className="text-[#D4830A]">Global Launch & Production</span>
                 </>
               )}
             </h2>
@@ -455,8 +455,8 @@ export function JdAlignmentSection({
 
           <p className="max-w-md text-[14px] leading-[1.72] text-[#525D70]">
             {lang === 'zh'
-              ? '紧扣「创意经理 · 全球上市创意物料（KV / TVC / ID 图 / 系列视觉规范）」核心要求，点击切换查看每一维度的可核验实证。'
-              : 'Structured around Creative Manager · Global Launch Creatives (KV / TVC / ID / Series Guidelines). Select any pillar for verified proof.'}
+              ? '紧扣「创意经理 · 全球上市创意物料与创意生产管理」核心胜任维度，涵盖 S 级旗舰与 20+ 长尾分工、93.37 体系交付、120 天 SOP 与双语 AI 提效。'
+              : 'Aligned to Creative Manager · Global Launch Creatives & Production Management—covering S-tier + 20+ long-tail ops, 93.37 QA, T-120 SOP & bilingual AI workflows.'}
           </p>
         </div>
 

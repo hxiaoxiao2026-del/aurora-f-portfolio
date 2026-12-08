@@ -320,7 +320,7 @@ export function ScreeningRoomSection({
                           poster={activeVideo.coverUrl}
                           controls
                           playsInline
-                          preload="metadata"
+                          preload="none"
                           onPlay={() => setIsPlaying(true)}
                           onPause={() => setIsPlaying(false)}
                           onEnded={() => setIsPlaying(false)}
@@ -344,7 +344,7 @@ export function ScreeningRoomSection({
                             alt={activeVideo.title[lang]}
                             fallbackTag={activeVideo.brand.en}
                             tone="dark"
-                            loading="eager"
+                            loading="lazy"
                             containerClassName="absolute inset-0 h-full w-full"
                             className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                           />

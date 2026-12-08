@@ -1,14 +1,6 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
-import { CampaignDetailModal } from './components/CampaignDetailModal';
-import { CampaignsSection } from './components/CampaignsSection';
-import { CareerCraftSection } from './components/CareerCraftSection';
-import { ContactArchiveSection } from './components/ContactArchiveSection';
-import { FlagshipLaunchPlaybook } from './components/FlagshipLaunchPlaybook';
 import { HeroSection } from './components/HeroSection';
-import { JdAlignmentSection } from './components/JdAlignmentSection';
-import { LightboxModal } from './components/LightboxModal';
-import { ScreeningRoomSection } from './components/ScreeningRoomSection';
 import { TopBar } from './components/TopBar';
 import {
   CAMPAIGN_STUDIES,
@@ -16,9 +8,66 @@ import {
   type LightboxAsset,
 } from './data/dossierData';
 
+const ScreeningRoomSection = lazy(() =>
+  import('./components/ScreeningRoomSection').then((m) => ({
+    default: m.ScreeningRoomSection,
+  }))
+);
+const JdAlignmentSection = lazy(() =>
+  import('./components/JdAlignmentSection').then((m) => ({
+    default: m.JdAlignmentSection,
+  }))
+);
+const CampaignsSection = lazy(() =>
+  import('./components/CampaignsSection').then((m) => ({
+    default: m.CampaignsSection,
+  }))
+);
+const FlagshipLaunchPlaybook = lazy(() =>
+  import('./components/FlagshipLaunchPlaybook').then((m) => ({
+    default: m.FlagshipLaunchPlaybook,
+  }))
+);
+const CareerCraftSection = lazy(() =>
+  import('./components/CareerCraftSection').then((m) => ({
+    default: m.CareerCraftSection,
+  }))
+);
+const ContactArchiveSection = lazy(() =>
+  import('./components/ContactArchiveSection').then((m) => ({
+    default: m.ContactArchiveSection,
+  }))
+);
+const CampaignDetailModal = lazy(() =>
+  import('./components/CampaignDetailModal').then((m) => ({
+    default: m.CampaignDetailModal,
+  }))
+);
+const LightboxModal = lazy(() =>
+  import('./components/LightboxModal').then((m) => ({
+    default: m.LightboxModal,
+  }))
+);
+
 export interface LightboxGalleryState {
   items: LightboxAsset[];
   index: number;
+}
+
+function SectionSkeleton({ id }: { id: string }) {
+  return (
+    <section
+      id={id}
+      aria-busy="true"
+      className="scroll-mt-[66px] border-t border-[#E6EDF6] bg-white py-20"
+    >
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="h-4 w-36 rounded bg-[#EDF3FC]" />
+        <div className="mt-3 h-9 w-72 max-w-full rounded bg-[#EDF3FC]" />
+        <div className="mt-8 h-64 w-full rounded-[24px] bg-[#F7FAFF]" />
+      </div>
+    </section>
+  );
 }
 
 export default function App() {
@@ -75,57 +124,77 @@ export default function App() {
 
       <main>
         <HeroSection lang={lang} onChangeLang={setLang} />
-        <ScreeningRoomSection
-          lang={lang}
-          onOpenLightbox={handleOpenLightbox}
-        />
-        <JdAlignmentSection
-          lang={lang}
-          onJumpToCase={handleJumpToCase}
-          onOpenLightbox={handleOpenLightbox}
-        />
-        <CampaignsSection
-          lang={lang}
-          onOpenCampaign={(id) => setActiveCampaignId(id)}
-          onOpenLightbox={handleOpenLightbox}
-        />
-        <FlagshipLaunchPlaybook lang={lang} />
-        <CareerCraftSection lang={lang} />
-        <ContactArchiveSection lang={lang} />
+        <Suspense fallback={<SectionSkeleton id="screening" />}>
+          <ScreeningRoomSection
+            lang={lang}
+            onOpenLightbox={handleOpenLightbox}
+          />
+        </Suspense>
+        <Suspense fallback={<SectionSkeleton id="jd-alignment" />}>
+          <JdAlignmentSection
+            lang={lang}
+            onJumpToCase={handleJumpToCase}
+            onOpenLightbox={handleOpenLightbox}
+          />
+        </Suspense>
+        <Suspense fallback={<SectionSkeleton id="campaigns" />}>
+          <CampaignsSection
+            lang={lang}
+            onOpenCampaign={(id) => setActiveCampaignId(id)}
+            onOpenLightbox={handleOpenLightbox}
+          />
+        </Suspense>
+        <Suspense fallback={<SectionSkeleton id="playbook" />}>
+          <FlagshipLaunchPlaybook lang={lang} />
+        </Suspense>
+        <Suspense fallback={<SectionSkeleton id="career" />}>
+          <CareerCraftSection lang={lang} />
+        </Suspense>
+        <Suspense fallback={<SectionSkeleton id="contact" />}>
+          <ContactArchiveSection lang={lang} />
+        </Suspense>
       </main>
 
-      {/* Progressive Disclosure 4-Part Campaign Modal */}
-      <CampaignDetailModal
-        study={activeCampaign}
-        lang={lang}
-        currentIndex={activeCampaignIndex}
-        totalCount={CAMPAIGN_STUDIES.length}
-        onClose={() => setActiveCampaignId(null)}
-        onNavigate={(nextIndex) => {
-          const wrapped =
-            (nextIndex + CAMPAIGN_STUDIES.length) % CAMPAIGN_STUDIES.length;
-          setActiveCampaignId(CAMPAIGN_STUDIES[wrapped].id);
-        }}
-        onOpenLightbox={handleOpenLightbox}
-      />
+      {/* Progressive Disclosure 4-Part Campaign Modal (loaded only when opened) */}
+      {activeCampaign && (
+        <Suspense fallback={null}>
+          <CampaignDetailModal
+            study={activeCampaign}
+            lang={lang}
+            currentIndex={activeCampaignIndex}
+            totalCount={CAMPAIGN_STUDIES.length}
+            onClose={() => setActiveCampaignId(null)}
+            onNavigate={(nextIndex) => {
+              const wrapped =
+                (nextIndex + CAMPAIGN_STUDIES.length) % CAMPAIGN_STUDIES.length;
+              setActiveCampaignId(CAMPAIGN_STUDIES[wrapped].id);
+            }}
+            onOpenLightbox={handleOpenLightbox}
+          />
+        </Suspense>
+      )}
 
-      {/* Continuous Keyboard-Navigable Gallery Lightbox */}
-      <LightboxModal
-        state={lightboxState}
-        lang={lang}
-        onClose={() => setLightboxState(null)}
-        onChangeIndex={(nextIdx) =>
-          setLightboxState((prev) =>
-            prev
-              ? {
-                  ...prev,
-                  index:
-                    (nextIdx + prev.items.length) % prev.items.length,
-                }
-              : null
-          )
-        }
-      />
+      {/* Continuous Keyboard-Navigable Gallery Lightbox (loaded only when opened) */}
+      {lightboxState && (
+        <Suspense fallback={null}>
+          <LightboxModal
+            state={lightboxState}
+            lang={lang}
+            onClose={() => setLightboxState(null)}
+            onChangeIndex={(nextIdx) =>
+              setLightboxState((prev) =>
+                prev
+                  ? {
+                      ...prev,
+                      index:
+                        (nextIdx + prev.items.length) % prev.items.length,
+                    }
+                  : null
+              )
+            }
+          />
+        </Suspense>
+      )}
 
       {/* Floating Bottom-Right Glass-Ceramic Back-to-Top Capsule (>640px) */}
       <button

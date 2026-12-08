@@ -326,13 +326,13 @@ export const HERO_VISUALS = {
   portrait: `${PORTFOLIO_BASE}/images/aurora-portrait.jpg`,
   featuredTiles: [
     {
-      src: './assets/aistudio/image_2bdee610.png',
+      src: './assets/aistudio/image_2bdee610.webp',
       title: { zh: '小米智能门铃 4 Pro', en: 'Xiaomi Smart Doorbell 4 Pro' },
       tag: { zh: '超清双摄 · 1.3× 预算双发', en: 'Dual-Cam · 1.3x Budget Twin Launch' },
       url: PORTFOLIO_URLS.productPlanning,
     },
     {
-      src: './assets/aistudio/image_2017c109.png',
+      src: './assets/aistudio/image_2017c109.webp',
       title: { zh: '70mai A810 4K 旗舰', en: '70mai A810 4K Flagship' },
       tag: { zh: '6,000万+ PV · 京东转化 +269.85%', en: '60M+ PV · +269.85% JD Lift' },
       url: PORTFOLIO_URLS.jointPromotion,
@@ -558,7 +558,7 @@ export const CAMPAIGN_STUDIES: CampaignStudy[] = [
     coverFallbackTag: '70mai A810 & M800',
     gallery: [
       {
-        src: './assets/aistudio/image_2017c109.png',
+        src: './assets/aistudio/image_2017c109.webp',
         label: { zh: '70mai A810 车内实景旗舰主图', en: '70mai A810 In-Car Flagship Visual' },
         fallbackTag: 'A810 In-Car Hero',
       },
@@ -690,12 +690,12 @@ export const CAMPAIGN_STUDIES: CampaignStudy[] = [
     coverFallbackTag: 'Xiaomi Doorbell 4 / 4 Pro',
     gallery: [
       {
-        src: './assets/aistudio/image_2bdee610.png',
+        src: './assets/aistudio/image_2bdee610.webp',
         label: { zh: '小米智能门铃 4 Pro 超清双摄主 KV', en: 'Xiaomi Doorbell 4 Pro Hero KV' },
         fallbackTag: 'Doorbell 4 Pro KV',
       },
       {
-        src: './assets/aistudio/image_64cb76c8.png',
+        src: './assets/aistudio/image_64cb76c8.webp',
         label: { zh: '小米智能门铃 4 Pro 一图看懂宣发海报', en: 'Xiaomi Doorbell 4 Pro Launch Spec Poster' },
         fallbackTag: 'Doorbell 4 Pro Poster',
       },
@@ -769,7 +769,7 @@ export const CAMPAIGN_STUDIES: CampaignStudy[] = [
     coverFallbackTag: 'Xiaomi BW500 Global',
     gallery: [
       {
-        src: './assets/aistudio/image_5eec116c.png',
+        src: './assets/aistudio/image_5eec116c.webp',
         label: { zh: '小米室外摄像机 BW500 详情页头图', en: 'Xiaomi Outdoor Camera BW500 PDP Hero' },
         fallbackTag: 'BW500 PDP Hero',
       },
@@ -913,7 +913,7 @@ export const SCREENING_VIDEOS: ScreeningVideoItem[] = [
       en: 'Elevated hardware imaging authority via documentary aesthetics; anchored A810’s 60M+ PV campaign.',
     },
     resolutionSpec: '720p HD Stream',
-    coverUrl: './assets/aistudio/image_2017c109.png',
+    coverUrl: './assets/aistudio/image_2017c109.webp',
     mp4Url: `${PORTFOLIO_BASE}/projects/product-planning/a810-marketing/a810-film.mp4`,
   },
   {
@@ -961,7 +961,7 @@ export const SCREENING_POSTERS: ScreeningPosterItem[] = [
       zh: '1.3× 预算双机齐发 · 一眼看清“门前 + 地面快递”双摄差异化价值',
       en: '1.3x budget twin launch · Instant visual contrast of doorway + ground parcel dual cameras',
     },
-    imageUrl: './assets/aistudio/image_64cb76c8.png',
+    imageUrl: './assets/aistudio/image_64cb76c8.webp',
   },
   {
     id: 'a810-imx678',
@@ -971,7 +971,7 @@ export const SCREENING_POSTERS: ScreeningPosterItem[] = [
       zh: '建筑感实拍构图与屏幕实录联动 · 直觉传达 4K 超清画质与车载安装质感',
       en: 'Architectural in-car photography pairing real screen playback with flagship industrial poise',
     },
-    imageUrl: './assets/aistudio/image_2017c109.png',
+    imageUrl: './assets/aistudio/image_2017c109.webp',
   },
   {
     id: 'x800-dark',
@@ -1001,7 +1001,7 @@ export const SCREENING_POSTERS: ScreeningPosterItem[] = [
       zh: '面向海外多市场统一视觉规范输出 21 套本地化宣发海报',
       en: 'Part of a 21-poster global visual toolkit tailored for overseas channels',
     },
-    imageUrl: './assets/aistudio/image_212d7ecc.png',
+    imageUrl: './assets/aistudio/image_212d7ecc.webp',
   },
   {
     id: 'fountain-2',
@@ -1099,7 +1099,7 @@ export const CAREER_ROLES: CareerRole[] = [
   {
     index: '01',
     period: '2026.06 — 至今',
-    company: { zh: '独立品牌顾问（AI 原生营销实践）', en: 'Independent Brand Advisor (AI-Native Marketing)' },
+    company: { zh: '独立创意顾问（AI原生营销实践）', en: 'Independent Creative Advisor (AI-Native Marketing)' },
     companyNote: { zh: '策略研究 · 视觉预演 · 交互演示', en: 'Strategy · Visual Pre-Viz · Interactive Demos' },
     role: { zh: 'AI 辅助创意工作流（个人项目）', en: 'AI-Assisted Creative Workflow (Personal Project)' },
     kpiLine: {
@@ -1483,7 +1483,7 @@ export const EVIDENCE_ARCHIVE: ArchiveEntry[] = [
     scope: { zh: '门铃 4/4Pro、BW500、A810、M800、X800、宠物系列等 12 款硬件策划与复盘', en: '12 smart hardware launch cases & post-mortems' },
     countNote: { zh: '12 款产品案例', en: '12 Product Cases' },
     url: PORTFOLIO_URLS.productPlanning,
-    previewImage: './assets/aistudio/image_64cb76c8.png',
+    previewImage: './assets/aistudio/image_64cb76c8.webp',
     imagePosition: 'top',
   },
   {

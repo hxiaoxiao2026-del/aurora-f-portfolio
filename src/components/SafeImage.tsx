@@ -61,6 +61,7 @@ export function SafeImage({
         src={src}
         alt={alt}
         loading={loading}
+        decoding="async"
         referrerPolicy="no-referrer"
         onLoad={() => setLoaded(true)}
         onError={() => setFailed(true)}

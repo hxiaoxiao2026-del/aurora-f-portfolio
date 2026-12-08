@@ -120,7 +120,7 @@ const CAPABILITY_TABS: CapabilityTabItem[] = [
     },
     keyMetric: { zh: '交付评分 93.37 · 20+ 长尾', en: '93.37 Score · 20+ SKUs' },
     keyMetricLabel: { zh: '拾柴五道审核一次过审', en: 'First-Pass 5-Gate Sign-Off' },
-    visualSrc: './assets/aistudio/image_64cb76c8.png',
+    visualSrc: './assets/aistudio/image_64cb76c8.webp',
     visualCaption: {
       zh: '小米智能门铃 4 Pro · 先定 5 秒记忆卖点，再走通拾柴五道审核一次过审',
       en: 'Xiaomi Doorbell 4 Pro — 5s hook translated through 5-gate first-pass QA',
@@ -182,7 +182,7 @@ const CAPABILITY_TABS: CapabilityTabItem[] = [
     },
     keyMetric: { zh: '120天 SOP · 17.5万控本', en: 'T-120 SOP · 175K Lean' },
     keyMetricLabel: { zh: '10+ 供应商 5 分制分档与熔断', en: '10+ Vendors · 5-Pt Tier & Failover' },
-    visualSrc: './assets/aistudio/image_5eec116c.png',
+    visualSrc: './assets/aistudio/image_5eec116c.webp',
     visualCaption: {
       zh: '小米室外摄像机 BW500 · 3D 红灯果断熔断换商，国内 + Global 一次过审',
       en: 'Xiaomi BW500 — Tier-1 vendor failover achieving first-pass CN & Global sign-off',
@@ -244,7 +244,7 @@ const CAPABILITY_TABS: CapabilityTabItem[] = [
     },
     keyMetric: { zh: '+269.85% · 1.3× 复用', en: '+269.85% · 1.3x Reuse' },
     keyMetricLabel: { zh: '京东转化跃升 · 敏感声量仅 1.44%', en: 'JD Conversion Lift · 1.44% Sentiment' },
-    visualSrc: './assets/aistudio/image_2017c109.png',
+    visualSrc: './assets/aistudio/image_2017c109.webp',
     visualCaption: {
       zh: '70mai A810 4K 实拍视觉 · 六维复盘反哺 A810 Pro 京东首月转化 5.03%',
       en: '70mai A810 visual proof — post-mortem drove 5.03% JD conversion on A810 Pro',

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { UI_COPY, type Lang } from '../data/dossierData';
 
 interface TopBarProps {
@@ -22,7 +22,6 @@ export function TopBar({
   const [activeSection, setActiveSection] = useState<string>('');
 
   useEffect(() => {
-    const sectionIds = ['screening', 'jd-alignment', 'campaigns', 'career'];
     const handleScroll = () => {
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
@@ -31,17 +30,7 @@ export function TopBar({
       } else {
         setScrollProgress(Math.min(1, Math.max(0, window.scrollY / docHeight)));
       }
-      setIsScrolled(window.scrollY > 16);
-
-      const probeY = window.scrollY + 140;
-      let current = '';
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= probeY) {
-          current = `#${id}`;
-        }
-      }
-      setActiveSection(current);
+      setIsScrolled(window.scrollY > 12);
     };
 
     handleScroll();
@@ -49,35 +38,75 @@ export function TopBar({
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const sectionIds = [
+      'screening',
+      'jd-alignment',
+      'campaigns',
+      'launch-study',
+      'career',
+    ];
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (elements.length === 0 || typeof IntersectionObserver === 'undefined') {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (a, b) =>
+              Math.abs(a.boundingClientRect.top) -
+              Math.abs(b.boundingClientRect.top)
+          );
+        if (visible[0]?.target?.id) {
+          setActiveSection(`#${visible[0].target.id}`);
+        }
+      },
+      {
+        rootMargin: '-18% 0px -58% 0px',
+        threshold: [0.05, 0.25],
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
   const navLinks = [
-    { href: '#screening', label: UI_COPY.nav.screening[lang] },
-    { href: '#jd-alignment', label: UI_COPY.nav.alignment[lang] },
-    { href: '#campaigns', label: UI_COPY.nav.campaigns[lang] },
-    { href: '#career', label: UI_COPY.nav.career[lang] },
+    { href: '#screening', label: lang === 'zh' ? '作品展厅' : 'Exhibition' },
+    { href: '#jd-alignment', label: lang === 'zh' ? '核心能力' : 'Capabilities' },
+    { href: '#campaigns', label: lang === 'zh' ? '代表战役' : 'Campaigns' },
+    { href: '#launch-study', label: lang === 'zh' ? '发布研究' : 'Research' },
+    { href: '#career', label: lang === 'zh' ? '履历脉络' : 'Experience' },
   ];
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b backdrop-blur-md transition-all duration-200 ${
+      className={`sticky top-0 z-40 border-b backdrop-blur-xl transition-colors duration-200 ${
         isScrolled
-          ? 'border-[#DFDDD6] bg-[#F9F8F4]/92 shadow-[0_6px_24px_-16px_rgba(12,13,16,0.16)]'
-          : 'border-[#E6E3DC]/80 bg-[#FCFBF8]/82'
+          ? 'border-[#E6EDF6] bg-white/88 shadow-[0_8px_28px_-22px_rgba(20,56,128,0.18)]'
+          : 'border-[#E6EDF6]/75 bg-white/78'
       }`}
     >
-      <div className="mx-auto flex h-14 max-w-[1220px] items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
-        {/* Zone 1: Single-element Editorial Wordmark */}
+      <div className="mx-auto flex h-[66px] max-w-7xl items-center justify-between gap-8 px-5 sm:px-8">
+        {/* Zone 1: Single-Line Brand Wordmark */}
         <a
           href="#top"
           onClick={onCloseMobileMenu}
-          className="font-serif text-xl font-semibold tracking-tight text-[#0C0D10] whitespace-nowrap shrink-0"
+          className="text-[17px] font-extrabold tracking-[-0.03em] text-[#12151C] whitespace-nowrap shrink-0"
         >
           {UI_COPY.brandName[lang]}
         </a>
 
-        {/* Zone 2: 4 clean single-line text nav links with scroll-spy indicator */}
+        {/* Zone 2: 5 Concise Single-Line Anchor Links with Amber Active Underline */}
         <nav
           aria-label={lang === 'zh' ? '主导航' : 'Primary navigation'}
-          className="hidden md:flex items-center gap-8 text-[13px] font-medium"
+          className="hidden md:flex items-center gap-7 text-[13.5px] font-medium"
         >
           {navLinks.map((item) => {
             const isActive = activeSection === item.href;
@@ -85,26 +114,35 @@ export function TopBar({
               <a
                 key={item.href}
                 href={item.href}
-                className={`border-b py-1 transition-colors duration-150 whitespace-nowrap shrink-0 ${
+                className={`relative py-2 transition-colors duration-150 whitespace-nowrap shrink-0 ${
                   isActive
-                    ? 'border-[#1D3B66] text-[#0C0D10]'
-                    : 'border-transparent text-[#5A5955] hover:border-[#1D3B66]/50 hover:text-[#0C0D10]'
+                    ? 'font-semibold text-[#12151C]'
+                    : 'text-[#525D70] hover:text-[#12151C]'
                 }`}
               >
                 {item.label}
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-0 -bottom-[1px] h-[2px] rounded-full bg-[#D4830A] transition-transform duration-200 origin-left ${
+                    isActive ? 'scale-x-100' : 'scale-x-0'
+                  }`}
+                />
               </a>
             );
           })}
         </nav>
 
-        {/* Zone 3: 1 primary pill CTA (desktop) + mobile menu toggle */}
+        {/* Zone 3: Signature Glass-Ceramic Tactile Capsule CTA + Mobile Menu Toggle */}
         <div className="flex items-center gap-2 shrink-0">
           <a
             href="#contact"
             onClick={onCloseMobileMenu}
-            className="inline-flex h-9 items-center justify-center rounded-full bg-[#0C0D10] px-4.5 text-xs font-medium tracking-wide text-[#F9F8F5] transition-colors duration-150 hover:bg-[#1D3B66] whitespace-nowrap shrink-0"
+            className="tactile-capsule inline-flex h-10 items-center gap-2.5 rounded-full py-1 pr-1.5 pl-4 text-xs font-semibold text-[#12151C] hover:text-[#1449B8] whitespace-nowrap shrink-0"
           >
-            {UI_COPY.nav.cta[lang]}
+            <span>{UI_COPY.nav.cta[lang]}</span>
+            <span className="tactile-orb flex h-7 w-7 items-center justify-center rounded-full text-white">
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </span>
           </a>
 
           <button
@@ -120,7 +158,7 @@ export function TopBar({
                   ? '打开导航菜单'
                   : 'Open menu'
             }
-            className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-[#0C0D10] transition-colors duration-150 hover:bg-[#F1EFEA] md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E6EDF6] bg-white text-[#12151C] transition-colors duration-150 hover:bg-[#F3F7FD] active:scale-95 md:hidden"
           >
             {mobileMenuOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -131,49 +169,49 @@ export function TopBar({
         </div>
       </div>
 
-      {/* Subtle Monograph Reading Progress Rail (compositor-only scaleX) */}
-      <div aria-hidden="true" className="h-[2px] w-full bg-transparent">
+      {/* 2px Royal Blue → Editorial Amber Reading Progress Rail */}
+      <div aria-hidden="true" className="h-[2px] w-full bg-[#EDF3FC]">
         <div
-          className="h-full w-full origin-left bg-[#1D3B66] transition-transform duration-150 ease-out"
+          className="h-full w-full origin-left bg-gradient-to-r from-[#1449B8] to-[#D4830A] transition-transform duration-150 ease-out"
           style={{ transform: `scaleX(${scrollProgress})` }}
         />
       </div>
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="border-t border-[#DFDDD6] bg-[#F9F8F5]/98 px-4 py-4 text-[#0C0D10] backdrop-blur-md md:hidden">
-          <nav className="flex flex-col divide-y divide-[#EAE8E1]">
+        <div className="border-t border-[#E6EDF6] bg-white/98 px-5 py-4 text-[#12151C] backdrop-blur-xl md:hidden">
+          <nav className="flex flex-col divide-y divide-[#E6EDF6]">
             {navLinks.map((item, idx) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={onCloseMobileMenu}
-                className="flex min-h-[46px] items-center justify-between px-1 text-sm font-medium text-[#0C0D10] transition-colors duration-150 hover:text-[#1D3B66]"
+                className="flex min-h-[46px] items-center justify-between px-1 text-sm font-semibold text-[#12151C] transition-colors duration-150 hover:text-[#1449B8]"
               >
                 <span>{item.label}</span>
-                <span className="font-mono text-[11px] text-[#5A5955] tabular-nums">
+                <span className="font-mono text-[11px] text-[#7D889B] tabular-nums">
                   0{idx + 1}
                 </span>
               </a>
             ))}
           </nav>
 
-          <div className="mt-4 flex items-center justify-between border-t border-[#DFDDD6] pt-3.5">
-            <span className="text-xs text-[#5A5955]">
+          <div className="mt-4 flex items-center justify-between border-t border-[#E6EDF6] pt-3.5">
+            <span className="text-xs text-[#7D889B]">
               {lang === 'zh' ? '切换语言' : 'Language'}
             </span>
             <div
               role="group"
               aria-label="Language switch"
-              className="inline-flex items-center gap-1 rounded-sm border border-[#DFDDD6] bg-[#F1EFEA] p-0.5"
+              className="inline-flex items-center rounded-full border border-[#DCE6F5] bg-[#F3F7FD] p-0.5"
             >
               <button
                 type="button"
                 onClick={() => onChangeLang('zh')}
-                className={`min-h-[36px] rounded-xs px-3 text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 ${
+                className={`min-h-[34px] rounded-full px-3.5 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 ${
                   lang === 'zh'
-                    ? 'bg-[#0C0D10] text-[#F9F8F5]'
-                    : 'text-[#5A5955] hover:text-[#0C0D10]'
+                    ? 'bg-[#12151C] text-white'
+                    : 'text-[#525D70] hover:text-[#12151C]'
                 }`}
               >
                 中文
@@ -181,10 +219,10 @@ export function TopBar({
               <button
                 type="button"
                 onClick={() => onChangeLang('en')}
-                className={`min-h-[36px] rounded-xs px-3 text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 ${
+                className={`min-h-[34px] rounded-full px-3.5 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 ${
                   lang === 'en'
-                    ? 'bg-[#0C0D10] text-[#F9F8F5]'
-                    : 'text-[#5A5955] hover:text-[#0C0D10]'
+                    ? 'bg-[#12151C] text-white'
+                    : 'text-[#525D70] hover:text-[#12151C]'
                 }`}
               >
                 EN

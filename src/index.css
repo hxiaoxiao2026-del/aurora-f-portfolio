@@ -2,26 +2,32 @@
 
 @theme {
   --font-sans: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
-  --font-serif: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Kohen Avocats-inspired Parisian Editorial Palette */
-  --color-canvas: #f9f8f5;
-  --color-subtle: #f1efea;
-  --color-ink: #0c0d10;
-  --color-ink-soft: #181a20;
-  --color-muted: #5a5955;
-  --color-hairline: #dfddd6;
-  --color-hairline-dark: #252830;
-  --color-accent: #1d3b66;
-  --color-accent-soft: #2c5282;
+  /* Light Editorial Gallery Design Tokens */
+  --color-canvas: #ffffff;
+  --color-mist-start: #edf3fc;
+  --color-mist-mid: #f7faff;
+  --color-mist-end: #e2eefc;
+  --color-surface-soft: #f3f7fd;
+  --color-ink: #12151c;
+  --color-body: #525d70;
+  --color-body-deep: #4a5568;
+  --color-muted: #7d889b;
+  --color-hairline: #e6edf6;
+  --color-hairline-strong: #dce6f5;
+  --color-hairline-hover: #c8d8ee;
+  --color-royal: #1449b8;
+  --color-royal-hover: #0e3791;
+  --color-amber: #d4830a;
+  --color-amber-dark: #f0a52b;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-canvas);
-    color: var(--color-ink);
+    background-color: #ffffff;
+    color: #12151c;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -32,238 +38,103 @@
     text-wrap: balance;
   }
 
+  p {
+    text-wrap: pretty;
+  }
+
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid #1449b8;
     outline-offset: 2px;
   }
 }
 
-/* Subtle architectural editorial canvas — serene alabaster paper with hairline framing */
-.bg-editorial-paper {
-  background-color: #f9f8f5;
-  background-image: linear-gradient(
-      to right,
-      rgba(29, 59, 102, 0.03) 1px,
-      transparent 1px
-    );
-  background-size: 96px 96px;
+/* Alternating Section Surface Rhythm: Pure White ↔ Glacier Mist */
+.gallery-mist-hero {
+  background: linear-gradient(180deg, #edf3fc 0%, #f7faff 54%, #ffffff 100%);
 }
 
-/* Dark surface optical compensation */
-.ink-surface {
-  background-color: #0c0d10;
-  color: #f9f8f5;
-  letter-spacing: 0.01em;
+.gallery-mist-band {
+  background: linear-gradient(180deg, #f4f8fe 0%, #f7faff 56%, #ffffff 100%);
 }
 
-/* Cortea-inspired aerospace slate dark polarity band for precision contrast */
-.cinema-slate-surface {
-  background-color: #0b1320;
-  background-image: radial-gradient(
-    ellipse 80% 60% at 50% 0%,
-    rgba(29, 59, 102, 0.32),
-    transparent 70%
-  );
-  color: #f9f8f5;
-  letter-spacing: 0.01em;
+.gallery-mist-footer {
+  background: linear-gradient(180deg, #edf3fc 0%, #f7faff 48%, #e2eefc 100%);
 }
 
-/* MeltKit-inspired true-neutral obsidian studio surface & luminous fluid stage */
-.meltkit-screening-surface {
-  background-color: #0b0b0d;
-  color: #efefef;
-  letter-spacing: -0.01em;
-}
-
-.meltkit-headline-grad {
-  background-image: linear-gradient(
-    92deg,
-    #ffffff 0%,
-    #eef3fb 34%,
-    #c6d8f8 68%,
-    #d9cef8 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-@keyframes meltkit-aura-drift {
-  0% {
-    transform: translate3d(-4%, -3%, 0) scale(1) rotate(0deg);
-  }
-  50% {
-    transform: translate3d(4%, 3%, 0) scale(1.08) rotate(8deg);
-  }
-  100% {
-    transform: translate3d(-4%, -3%, 0) scale(1) rotate(0deg);
-  }
-}
-
-.meltkit-aura-band {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  background-color: #141418;
-}
-
-.meltkit-aura-layer {
-  position: absolute;
-  inset: -28%;
-  z-index: 0;
-  pointer-events: none;
-  filter: blur(54px) saturate(1.18);
-  opacity: 0.72;
-  animation: meltkit-aura-drift 18s ease-in-out infinite;
-  will-change: transform;
-}
-
-.meltkit-grain {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.16;
-  background-image: radial-gradient(
-    rgba(255, 255, 255, 0.24) 0.55px,
-    transparent 0.55px
-  );
-  background-size: 16px 16px;
-}
-
-/* MeltKit signature hover-only inset chromatic rim glow */
-.meltkit-glow-card {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  background-color: #17171b;
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 220ms ease,
-    background-color 220ms ease;
-}
-
-.meltkit-glow-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 0 46px 18px var(--melt-glow, rgba(114, 152, 232, 0.36));
-  opacity: 0;
-  transition: opacity 340ms ease;
-  pointer-events: none;
-  z-index: 0;
+/* Diffused Cool-Blue Gallery Elevation */
+.gallery-card {
+  background-color: #ffffff;
+  border: 1px solid #e6edf6;
+  box-shadow: 0 18px 48px -28px rgba(20, 56, 128, 0.12);
+  transition: border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .meltkit-glow-card:hover::before {
-    opacity: 0.55;
-  }
-  .meltkit-glow-card:hover {
+  .gallery-card-hover:hover {
+    border-color: #c8d8ee;
+    box-shadow: 0 24px 56px -26px rgba(20, 56, 128, 0.18);
     transform: translateY(-2px);
-    border-color: rgba(255, 255, 255, 0.16);
   }
 }
 
-/* Luminous Museum Porcelain & North-Light Studio Cyclorama for Editorial Hero */
-.porcelain-light-studio {
-  background-color: #f9f8f4;
-  background-image:
-    radial-gradient(
-      ellipse 52% 56% at 74% 38%,
-      rgba(202, 219, 238, 0.42),
-      rgba(229, 234, 242, 0.16) 54%,
-      transparent 78%
-    ),
-    radial-gradient(
-      ellipse 42% 45% at 14% 12%,
-      rgba(255, 255, 255, 0.96),
-      transparent 70%
-    ),
-    linear-gradient(180deg, #fcfbf8 0%, #f6f4ee 68%, #f2f0e9 100%);
-  color: #0c0d10;
+/* Signature Glass-Ceramic Tactile Capsule Button (.tactile-capsule + .tactile-orb) */
+.tactile-capsule {
+  background: linear-gradient(180deg, #ffffff 0%, #f3f7fd 100%);
+  border: 1px solid #dce6f5;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 12px 28px -14px rgba(20, 73, 184, 0.24),
+    0 2px 6px -2px rgba(20, 56, 128, 0.08);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.studio-grid-hairlines {
-  background-image:
-    linear-gradient(to right, rgba(12, 13, 16, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(12, 13, 16, 0.025) 1px, transparent 1px);
-  background-size: 88px 88px;
+.tactile-capsule:hover {
+  border-color: #c8d8ee;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 16px 34px -14px rgba(20, 73, 184, 0.32),
+    0 4px 10px -3px rgba(20, 56, 128, 0.12);
+  transform: translateY(-1px);
 }
 
-.hero-device-stage {
-  perspective: 1550px;
+.tactile-capsule:active {
+  transform: scale(0.96);
 }
 
-.titanium-chassis {
-  background: linear-gradient(
-    145deg,
-    #f3f5f8 0%,
-    #dce1e9 34%,
-    #bfc7d4 72%,
-    #e4e8ef 100%
+.tactile-orb {
+  background: radial-gradient(
+    circle at 32% 28%,
+    #528bff 0%,
+    #2b6bf3 32%,
+    #1449b8 72%,
+    #0c2f7d 100%
   );
   box-shadow:
-    0 40px 80px -24px rgba(15, 23, 42, 0.24),
-    0 16px 32px -14px rgba(15, 23, 42, 0.14),
-    0 1px 0 rgba(255, 255, 255, 0.95) inset,
-    0 -1px 0 rgba(15, 23, 42, 0.18) inset;
+    inset 0 1px 2px rgba(255, 255, 255, 0.45),
+    0 6px 14px -4px rgba(20, 73, 184, 0.52);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.titanium-phone-chassis {
-  background: linear-gradient(
-    155deg,
-    #eef1f6 0%,
-    #cfd6e0 42%,
-    #aeb7c5 78%,
-    #dde2ea 100%
-  );
-  box-shadow:
-    0 32px 60px -16px rgba(15, 23, 42, 0.3),
-    0 12px 24px -10px rgba(15, 23, 42, 0.18),
-    0 1px 0 rgba(255, 255, 255, 0.95) inset;
+.tactile-capsule:hover .tactile-orb {
+  transform: scale(1.06);
+  filter: brightness(1.05);
 }
 
-.obsidian-pass-card {
-  background: linear-gradient(135deg, #1b2230 0%, #0d1119 52%, #070a10 100%);
-  box-shadow:
-    0 28px 54px -14px rgba(12, 16, 24, 0.42),
-    0 10px 22px -8px rgba(12, 16, 24, 0.26),
-    0 1px 0 rgba(255, 255, 255, 0.22) inset;
-}
-
-/* Cortea-inspired sibling-dimming focus (hover-other / focus-other) on fine pointers */
+/* Brand Logo Wall Sibling-Dimming Focus (38% opacity on non-hovered siblings) */
 @media (hover: hover) and (pointer: fine) {
-  .focus-group:hover > .focus-item:not(:hover) {
-    opacity: 0.58;
+  .brand-wall:hover > .brand-wall-item:not(:hover) {
+    opacity: 0.38;
   }
-  .focus-group > .focus-item {
-    transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 200ms ease,
-      background-color 200ms ease,
-      box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-}
-
-/* Trakyo-inspired crisp sunken stone blueprint frame & tactile hairline surface lift */
-.sunken-blueprint {
-  background-color: #eae8e1;
-  border: 1px solid #dfddd6;
-}
-
-.editorial-card-lift {
-  box-shadow: 0 1px 2px rgba(12, 13, 16, 0.04),
-    0 8px 22px -12px rgba(12, 13, 16, 0.14);
-  transition: box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 200ms ease,
-    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .editorial-card-lift:hover {
-    box-shadow: 0 2px 4px rgba(12, 13, 16, 0.05),
-      0 16px 34px -14px rgba(12, 13, 16, 0.22);
-    transform: translateY(-1px);
+  .brand-wall > .brand-wall-item {
+    transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      filter 220ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 }
 

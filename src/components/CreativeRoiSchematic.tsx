@@ -88,7 +88,7 @@ const ROI_BARS = [
     baselineNote: { zh: '对比 M800 基线 1.36%', en: 'vs. M800 baseline 1.36%' },
     afterPct: 92,
     beforePct: 25,
-    tone: 'bg-[#1D3B66]',
+    tone: 'bg-[#8F5D24]',
   },
   {
     id: 'tmall',
@@ -98,7 +98,7 @@ const ROI_BARS = [
     baselineNote: { zh: '对比 M800 基线 1.28%', en: 'vs. M800 baseline 1.28%' },
     afterPct: 76,
     beforePct: 35,
-    tone: 'bg-[#1D3B66]',
+    tone: 'bg-[#8F5D24]',
   },
   {
     id: 'bounce',
@@ -108,7 +108,7 @@ const ROI_BARS = [
     baselineNote: { zh: '对比 M800 基线 60.10%', en: 'vs. M800 baseline 60.10%' },
     afterPct: 62,
     beforePct: 78,
-    tone: 'bg-[#0C0D10]',
+    tone: 'bg-[#111110]',
   },
 ];
 
@@ -121,68 +121,67 @@ export function CreativeRoiSchematic({
     FLOW_STAGES.find((stage) => stage.id === activeId) ?? FLOW_STAGES[0];
 
   return (
-    <div className="sunken-blueprint mt-8 p-2.5 sm:p-3">
-      <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-12">
-        {/* Left 7 Columns: Trakyo-Inspired Stepped Attribution Chain */}
-        <div className="editorial-card-lift flex flex-col justify-between border border-[#DFDDD6] bg-[#F9F8F5] p-5 sm:p-6 lg:col-span-7">
+    <div className="mt-9 border border-[#DCD7CC] bg-[#FAF9F6]">
+      <div className="grid grid-cols-1 divide-y divide-[#DCD7CC] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+        {/* Left 7 Columns: Architectural Attribution Ledger */}
+        <div className="flex flex-col justify-between p-5 sm:p-7 lg:col-span-7">
           <div>
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EAE8E1] pb-3">
-              <span className="font-mono text-[11px] font-medium tracking-wider text-[#1D3B66]">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E7E3DA] pb-3.5">
+              <span className="font-mono text-[11px] font-medium tracking-wider text-[#8F5D24]">
                 {lang === 'zh'
                   ? '全链路归因图谱 · 从硬件卖点到商业 ROI'
-                  : 'ATTRIBUTION BLUEPRINT · SPEC TO COMMERCIAL ROI'}
+                  : 'ATTRIBUTION LEDGER · SPEC TO COMMERCIAL ROI'}
               </span>
-              <span className="font-mono text-[10px] text-[#5A5955]">
-                {lang === 'zh' ? '点击节点切换链路明细' : 'SELECT STAGE TO TRACE'}
+              <span className="font-mono text-[10px] text-[#68645C]">
+                {lang === 'zh' ? '切换节点检视明细' : 'SELECT STAGE TO TRACE'}
               </span>
             </div>
 
-            {/* 3 Connected Interactive Nodes */}
-            <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+            {/* 3 Connected Architectural Nodes */}
+            <div className="mt-5 grid grid-cols-1 gap-px border border-[#DCD7CC] bg-[#DCD7CC] sm:grid-cols-3">
               {FLOW_STAGES.map((stage, idx) => {
                 const isSelected = stage.id === activeStage.id;
                 return (
-                  <div key={stage.id} className="relative flex items-stretch">
-                    <button
-                      type="button"
-                      onClick={() => setActiveId(stage.id)}
-                      onMouseEnter={() => setActiveId(stage.id)}
-                      aria-pressed={isSelected}
-                      className={`flex min-h-[86px] w-full flex-col justify-between border p-3 text-left transition-colors duration-150 ${
-                        isSelected
-                          ? 'border-[#1D3B66] bg-[#0C0D10] text-[#F9F8F5]'
-                          : 'border-[#DFDDD6] bg-[#F1EFEA]/65 text-[#0C0D10] hover:border-[#1D3B66]/60 hover:bg-[#F9F8F5]'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span
-                          className={`font-mono text-[10px] tabular-nums ${
-                            isSelected ? 'text-[#C0D9E0]' : 'text-[#1D3B66]'
-                          }`}
-                        >
-                          STEP {stage.step}
-                        </span>
-                        {idx < FLOW_STAGES.length - 1 && (
-                          <ArrowRight
-                            className={`hidden h-3 w-3 sm:block ${
-                              isSelected ? 'text-[#C0D9E0]' : 'text-[#5A5955]'
-                            }`}
-                            aria-hidden="true"
-                          />
-                        )}
-                      </div>
-                      <p className="mt-1.5 text-xs font-bold leading-snug">
-                        {stage.title[lang]}
-                      </p>
-                      <p
-                        className={`mt-1 font-mono text-[10px] tabular-nums ${
-                          isSelected ? 'text-[#94A3B8]' : 'text-[#5A5955]'
+                  <button
+                    key={stage.id}
+                    type="button"
+                    onClick={() => setActiveId(stage.id)}
+                    onMouseEnter={() => setActiveId(stage.id)}
+                    aria-pressed={isSelected}
+                    className={`flex min-h-[90px] w-full flex-col justify-between p-3.5 text-left transition-colors duration-150 ${
+                      isSelected
+                        ? 'bg-[#121210] text-[#F6F4EF]'
+                        : 'bg-[#F6F4EF] text-[#111110] hover:bg-[#ECE9E1]'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`font-mono text-[10px] tabular-nums ${
+                          isSelected ? 'text-[#D4A362]' : 'text-[#8F5D24]'
                         }`}
                       >
-                        {stage.metric[lang]}
-                      </p>
-                    </button>
-                  </div>
+                        STEP {stage.step}
+                      </span>
+                      {idx < FLOW_STAGES.length - 1 && (
+                        <ArrowRight
+                          className={`hidden h-3 w-3 sm:block ${
+                            isSelected ? 'text-[#D4A362]' : 'text-[#68645C]'
+                          }`}
+                          aria-hidden="true"
+                        />
+                      )}
+                    </div>
+                    <p className="mt-1.5 text-xs font-bold leading-snug">
+                      {stage.title[lang]}
+                    </p>
+                    <p
+                      className={`mt-1 font-mono text-[10px] tabular-nums ${
+                        isSelected ? 'text-[#B8B3A9]' : 'text-[#68645C]'
+                      }`}
+                    >
+                      {stage.metric[lang]}
+                    </p>
+                  </button>
                 );
               })}
             </div>
@@ -192,44 +191,44 @@ export function CreativeRoiSchematic({
               key={`${activeStage.id}-${lang}`}
               initial={{ opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-4 grid grid-cols-1 gap-3 border border-[#DFDDD6] bg-[#F1EFEA]/60 p-4 text-xs leading-relaxed sm:grid-cols-3"
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-4 grid grid-cols-1 gap-4 border border-[#E7E3DA] bg-[#F6F4EF] p-4 text-xs leading-relaxed sm:grid-cols-3"
             >
               <div>
-                <p className="font-mono text-[10px] tracking-wider text-[#5A5955]">
+                <p className="font-mono text-[10px] tracking-wider text-[#68645C]">
                   {lang === 'zh' ? '01 初始痛点' : '01 FRICTION'}
                 </p>
-                <p className="mt-1 text-[#35363A]">{activeStage.input[lang]}</p>
+                <p className="mt-1.5 text-[#3E3C38]">{activeStage.input[lang]}</p>
               </div>
-              <div className="border-t border-[#DFDDD6] pt-2.5 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-3">
-                <p className="font-mono text-[10px] tracking-wider text-[#5A5955]">
+              <div className="border-t border-[#E7E3DA] pt-3 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-4">
+                <p className="font-mono text-[10px] tracking-wider text-[#68645C]">
                   {lang === 'zh' ? '02 操盘机制' : '02 MECHANISM'}
                 </p>
-                <p className="mt-1 text-[#0C0D10]">
+                <p className="mt-1.5 text-[#111110]">
                   {activeStage.mechanism[lang]}
                 </p>
               </div>
-              <div className="border-t border-[#DFDDD6] pt-2.5 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-3">
-                <p className="font-mono text-[10px] tracking-wider text-[#1D3B66]">
+              <div className="border-t border-[#E7E3DA] pt-3 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-4">
+                <p className="font-mono text-[10px] tracking-wider text-[#8F5D24]">
                   {lang === 'zh' ? '03 核验结果' : '03 VERIFIED OUTCOME'}
                 </p>
-                <p className="mt-1 font-semibold text-[#1D3B66]">
+                <p className="mt-1.5 font-semibold text-[#111110]">
                   {activeStage.output[lang]}
                 </p>
               </div>
             </motion.div>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#EAE8E1] pt-3 text-xs">
-            <span className="text-[#5A5955]">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#E7E3DA] pt-4 text-xs">
+            <span className="text-[#68645C]">
               {lang === 'zh'
-                ? '从卖点定义、供应交付到复盘增效的完整商业闭环'
-                : 'Closed-loop workflow from positioning and delivery to conversion ROI'}
+                ? '从卖点定义、供应交付到复盘增效的完整闭环'
+                : 'Closed-loop craft from positioning and delivery to conversion ROI'}
             </span>
             <button
               type="button"
               onClick={() => onSelectCase(activeStage.caseId)}
-              className="inline-flex min-h-[34px] items-center gap-1 font-semibold text-[#1D3B66] transition-colors duration-150 hover:text-[#0C0D10] hover:underline"
+              className="inline-flex min-h-[34px] items-center gap-1 border-b border-[#8F5D24]/50 pb-0.5 font-semibold text-[#111110] transition-colors duration-150 hover:border-[#8F5D24] hover:text-[#8F5D24]"
             >
               <span>
                 {lang === 'zh' ? '展开对应战役案卷' : 'Open Linked Campaign'}
@@ -239,60 +238,57 @@ export function CreativeRoiSchematic({
           </div>
         </div>
 
-        {/* Right 5 Columns: Trakyo-Inspired Segmented Commercial Proof Bars */}
-        <div className="editorial-card-lift flex flex-col justify-between border border-[#DFDDD6] bg-[#F9F8F5] p-5 sm:p-6 lg:col-span-5">
+        {/* Right 5 Columns: Audited Conversion Comparison Bars */}
+        <div className="flex flex-col justify-between p-5 sm:p-7 lg:col-span-5">
           <div>
-            <div className="flex items-center justify-between gap-2 border-b border-[#EAE8E1] pb-3">
-              <span className="font-mono text-[11px] font-medium tracking-wider text-[#1D3B66]">
+            <div className="flex items-center justify-between gap-2 border-b border-[#E7E3DA] pb-3.5">
+              <span className="font-mono text-[11px] font-medium tracking-wider text-[#8F5D24]">
                 {lang === 'zh'
                   ? '实测 ROI 对比 · A810 Pro 改版'
                   : 'AUDITED ROI · A810 PRO REDESIGN'}
               </span>
-              <span className="font-mono text-[10px] text-[#5A5955] tabular-nums">
+              <span className="font-mono text-[10px] text-[#68645C] tabular-nums">
                 vs. M800
               </span>
             </div>
 
-            <div className="mt-4 space-y-4">
+            <div className="mt-5 space-y-5">
               {ROI_BARS.map((bar) => (
                 <div key={bar.id}>
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-xs font-medium text-[#0C0D10]">
+                    <span className="text-xs font-medium text-[#111110]">
                       {bar.label[lang]}
                     </span>
                     <div className="flex items-baseline gap-2 font-mono tabular-nums">
-                      <span className="text-sm font-bold text-[#0C0D10]">
+                      <span className="text-sm font-bold text-[#111110]">
                         {bar.value}
                       </span>
-                      <span className="text-[11px] font-semibold text-[#1D3B66]">
+                      <span className="text-[11px] font-semibold text-[#8F5D24]">
                         {bar.delta}
                       </span>
                     </div>
                   </div>
 
-                  {/* Dual-Layer Precision Comparison Rail */}
-                  <div className="relative mt-2 h-2.5 w-full overflow-hidden bg-[#EAE8E1]">
-                    {/* Baseline marker rail */}
+                  <div className="relative mt-2 h-2 w-full overflow-hidden bg-[#ECE9E1]">
                     <div
                       aria-hidden="true"
-                      className="absolute inset-y-0 left-0 bg-[#CFCBC2]"
+                      className="absolute inset-y-0 left-0 bg-[#CFC9BC]"
                       style={{ width: `${bar.beforePct}%` }}
                     />
-                    {/* Audited Outcome bar */}
                     <motion.div
                       initial={{ scaleX: 0 }}
                       whileInView={{ scaleX: 1 }}
                       viewport={{ once: true, amount: 0.35 }}
                       transition={{
-                        duration: 0.7,
-                        ease: [0.22, 1, 0.36, 1],
+                        duration: 0.65,
+                        ease: [0.16, 1, 0.3, 1],
                       }}
                       className={`absolute inset-y-0 left-0 origin-left ${bar.tone}`}
                       style={{ width: `${bar.afterPct}%` }}
                     />
                   </div>
 
-                  <p className="mt-1 font-mono text-[10px] text-[#5A5955] tabular-nums">
+                  <p className="mt-1 font-mono text-[10px] text-[#68645C] tabular-nums">
                     {bar.baselineNote[lang]}
                   </p>
                 </div>
@@ -300,7 +296,7 @@ export function CreativeRoiSchematic({
             </div>
           </div>
 
-          <p className="mt-4 border-t border-[#EAE8E1] pt-3 font-mono text-[10px] leading-relaxed text-[#5A5955]">
+          <p className="mt-5 border-t border-[#E7E3DA] pt-3.5 font-mono text-[10px] leading-relaxed text-[#68645C]">
             {lang === 'zh'
               ? '数据说明：A810 Pro 详情页改版首月实测对比 M800 基线。'
               : 'Source: A810 Pro launch-month PDP results vs. M800 baseline.'}

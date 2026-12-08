@@ -84,6 +84,7 @@ export interface ScreeningVideoItem {
   resolutionSpec: string;
   coverUrl: string;
   mp4Url: string;
+  embedUrl?: string;
   externalUrl?: string;
   externalLabel?: BiText;
 }
@@ -155,6 +156,8 @@ export interface ArchiveEntry {
   url: string;
   previewImage: string;
   imagePosition?: 'top' | 'center';
+  imageFit?: 'cover' | 'contain';
+  imageBgClass?: string;
 }
 
 export const PORTFOLIO_BASE = 'https://hxiaoxiao2026-del.github.io/portfoli_Aurora';
@@ -180,105 +183,105 @@ export const UI_COPY = {
   nav: {
     alignment: { zh: '核心能力', en: 'Capabilities' },
     campaigns: { zh: '代表战役', en: 'Campaigns' },
-    screening: { zh: '影视视觉', en: 'Screening' },
-    career: { zh: '履历档案', en: 'Experience' },
+    screening: { zh: '影视展映', en: 'Screening' },
+    career: { zh: '履历研究', en: 'Experience' },
     cta: { zh: '预约面谈', en: 'Contact' },
   },
   hero: {
     targetKicker: {
-      zh: '消费科技品牌创意与整合营销 · 常驻上海',
-      en: 'Brand Creative & Integrated Marketing · Shanghai',
+      zh: '应聘方向：创意经理 · 全球上市创意物料（KV / TVC / ID 图 / 系列视觉规范）',
+      en: 'Target Role: Creative Manager · Global Launch Creatives (KV / TVC / ID / Series Guidelines)',
     },
     headline: {
-      zh: '把硬核产品技术，转译为全球一致、可验证回报的旗舰创意。',
-      en: 'Turning hardware engineering into global flagship creatives with measurable ROI.',
+      zh: '把硬核工程语言，转译为全球一致的上市创意物料。',
+      en: 'Translating hardware engineering into globally consistent launch creatives.',
     },
     lead: {
-      zh: '8 年+ 品牌创意与内容制作实战，5.5 年深耕消费科技与智能硬件市场策划。累计主导 11 款 S 级旗舰新品，贯通卖点定义、全套视觉（KV / TVC / 官网）与海内外双线上市落地。',
-      en: '8+ years in brand storytelling and integrated campaigns, including 5.5 years leading smart hardware GTM across 11 S-tier global launches—from messaging and hero visuals to measurable conversion ROI.',
+      zh: '8 年+ 品牌创意与内容制作实战，5.5 年深耕消费科技智能硬件上市。累计主导 11 款 S 级旗舰新品，统筹 KV、TVC、ID 渲染图与系列视觉规范落地，打通全球审美一致性与可验证的商业转化。',
+      en: '8+ years in brand creative direction and production, including 5.5 years leading smart hardware launches across 11 S-tier SKUs—directing KVs, TVCs, ID visuals, and series visual guidelines with audited ROI.',
     },
     executiveSummaryEn:
-      '8+ Yrs Brand & Creative · 5.5 Yrs Consumer Tech GTM · 11 S-Tier Launches · 3M+ RMB SKU Budget · +269.85% JD Conversion Lift · 10+ Vendors · AI Native',
+      'Creative Manager · Global Launch Creatives (KV / TVC / ID / Series Guidelines) · 11 S-Tier Launches · 3M+ RMB Budget · +269.85% JD Lift',
     primaryCta: {
-      zh: '核心能力与代表战绩',
-      en: 'Capabilities & Track Record',
+      zh: '进入影视与 KV 展映',
+      en: 'Enter Film & KV Atelier',
     },
     secondaryCta: {
-      zh: '查看视觉作品集',
-      en: 'View Visual Portfolio',
+      zh: '查阅 3 组代表战役',
+      en: 'Review 3 Launch Cases',
     },
     portraitCaption: {
-      zh: '黄友情 Aurora · 南昌大学（211）广告学学士 · 2018–2026',
-      en: 'Aurora Huang · B.A. Advertising, Nanchang Univ. (211) · 2018–2026',
+      zh: '黄友情 Aurora · 南昌大学（211）广告学学士 · 常驻上海',
+      en: 'Aurora Huang · B.A. Advertising, Nanchang Univ. (211) · Shanghai',
     },
     portraitQuickNote: {
-      zh: '支持页面内直接播放 7 支高清 TVC、放大检视大画幅商业 KV 与完整战役复盘，亦可随时跳转完整作品集。',
-      en: 'Play 7 HD TVCs, inspect hero KVs, and review full launch breakdowns inline, with direct links to the complete portfolio.',
+      zh: '站内直看 7 支高清 TVC、检视大画幅商业 KV 与代表战役复盘。',
+      en: 'Stream 7 HD TVCs, inspect hero KVs, and review full launch breakdowns inline.',
     },
   },
   sections: {
     screeningKicker: {
       zh: '01. 影视与视觉展映厅',
-      en: '01. Visual & Film Screening Room',
+      en: '01. Film & Visual Atelier',
     },
     screeningTitle: {
-      zh: '7 支高清商业影片、旗舰视觉 KV 与 4K 官网实录',
-      en: '7 HD Commercial Films, Flagship KVs & 4K Official Web Hub',
+      zh: '7 支高清商业影片、旗舰主 KV 与 4K 官网实录',
+      en: '7 HD Commercial Films, Flagship KVs & 4K Web Hub',
     },
     screeningSubtitle: {
-      zh: '站内直接播放成片、点击大图全屏审视。',
-      en: 'Stream full HD films and inspect hero KVs directly inline.',
+      zh: '涵盖产品功能片、外观视效片、4A 明星 TVC 与跨品类大画幅主视觉，支持站内直接播放与全屏审视。',
+      en: 'Feature films, hardware ID visuals, 4A commercial TVCs, and multi-category KVs—stream or inspect inline.',
     },
     alignmentKicker: {
-      zh: '02. 核心能力矩阵',
-      en: '02. Core Capabilities',
+      zh: '02. 核心胜任维度',
+      en: '02. Core Competencies',
     },
     alignmentTitle: {
-      zh: '从卖点定义、全球视觉制作到商业 ROI 闭环的四维能力',
-      en: 'Four Core Pillars: From Positioning & Global Production to Audited ROI',
+      zh: '围绕全球上市创意物料的四维交付能力',
+      en: 'Four Pillars of Global Launch Creative Delivery',
     },
     alignmentSubtitle: {
-      zh: '一屏速览核心能力模型；展开可查阅具体交付标准与量化实证。',
-      en: 'Executive model at a glance—expand any pillar for delivery standards and proof.',
+      zh: '从 KV / TVC / ID 图与系列视觉规范的统一标准，到供应商风控与商业转化闭环；点击任意条目展开交付明细。',
+      en: 'From unified KV, TVC, ID renders & visual guidelines to vendor governance and audited ROI—expand any index for proof.',
     },
     campaignsKicker: {
-      zh: '03. 代表战役与量化战果',
-      en: '03. Flagship Launch Campaigns',
+      zh: '03. 代表战役档案',
+      en: '03. Launch Monograph',
     },
     campaignsTitle: {
-      zh: '4 组代表战役：从全球视觉定调到高 ROI 转化增长',
-      en: 'Four Flagship Campaigns: From Global Visual Direction to Conversion ROI',
+      zh: '3 组代表战役：从旗舰视觉定调到高 ROI 转化增长',
+      en: 'Three Flagship Campaigns: Visual Authority to Audited ROI',
     },
     campaignsSubtitle: {
-      zh: '默认精简呈现核心战果与交付物，点击展开完整策略拆解、摩擦对照与物料图集。',
-      en: 'Scannable overview by default—expand any campaign for full strategy, friction tables, and plates.',
+      zh: '以白底产品印样与核心战果快速索引，点击展开完整策略拆解、摩擦对照表与物料图集。',
+      en: 'Curated studio plates with outcome summaries—expand any plate for strategy, friction audits, and galleries.',
     },
     extendedSkuHeading: {
       zh: '更多智能硬件上市版图（国内 / 海外）',
-      en: 'Additional Smart Hardware Launches (Domestic & Overseas)',
+      en: 'Extended Hardware Launch Index (CN & Global)',
     },
     careerKicker: {
-      zh: '04. 职业履历与专业底盘',
-      en: '04. Experience & Creative Craft',
+      zh: '04. 履历档案与旗舰发布研究',
+      en: '04. Chronology & Launch Research',
     },
     careerTitle: {
-      zh: '8 年+ 跨界深耕：4A 影视制作底盘 × 智能硬件 GTM 主理 × AI 原生工作流',
-      en: '8+ Years: 4A Film Craft × Smart Hardware GTM Lead × AI-Native Workflow',
+      zh: '8 年+ 实战脉络 × 头部旗舰全球创意体系拆解工作台',
+      en: '8+ Years Track Record × Global Flagship Launch Study Workbench',
     },
     careerSubtitle: {
-      zh: '点击任意时间轴展开详细职责与阶段业绩成果。',
-      en: 'Select any role on the timeline to expand responsibilities and key outcomes.',
+      zh: '点击时间轴展开阶段职责与业绩；下方附 Apple、三星、荣耀旗舰发布观察笔记与标准化交互模板。',
+      en: 'Expand any career milestone below, followed by interactive field notes on Apple, Samsung & HONOR launches.',
     },
     contactKicker: {
-      zh: '05. 预约面谈与联系方式',
-      en: '05. Direct Contact & Inquiry',
+      zh: '05. 预约面谈与直联',
+      en: '05. Direct Inquiry',
     },
     contactTitle: {
-      zh: '期待与您进一步交流合作与机会',
-      en: 'Let’s Connect on Brand & Creative Opportunities',
+      zh: '期待就全球上市创意经理岗位进一步交流',
+      en: 'Open to Conversations on Global Launch Creative Roles',
     },
     contactSubtitle: {
-      zh: '常驻上海，支持线上与现场深入交流，可一键复制联系方式或直接发信。',
+      zh: '常驻上海，支持线上与现场作品集深聊，可一键复制联系方式或直接发送面谈邀约。',
       en: 'Based in Shanghai. Available for virtual or onsite portfolio walkthroughs.',
     },
   },
@@ -323,13 +326,13 @@ export const HERO_VISUALS = {
   portrait: `${PORTFOLIO_BASE}/images/aurora-portrait.jpg`,
   featuredTiles: [
     {
-      src: '/assets/aistudio/image_2bdee610.png',
+      src: './assets/aistudio/image_2bdee610.png',
       title: { zh: '小米智能门铃 4 Pro', en: 'Xiaomi Smart Doorbell 4 Pro' },
       tag: { zh: '超清双摄 · 1.3× 预算双发', en: 'Dual-Cam · 1.3x Budget Twin Launch' },
       url: PORTFOLIO_URLS.productPlanning,
     },
     {
-      src: '/assets/aistudio/image_2017c109.png',
+      src: './assets/aistudio/image_2017c109.png',
       title: { zh: '70mai A810 4K 旗舰', en: '70mai A810 4K Flagship' },
       tag: { zh: '6,000万+ PV · 京东转化 +269.85%', en: '60M+ PV · +269.85% JD Lift' },
       url: PORTFOLIO_URLS.jointPromotion,
@@ -489,7 +492,7 @@ export const JD_ALIGNMENT_ITEMS: JdAlignmentItem[] = [
   },
   {
     index: '04',
-    relatedCaseId: '70mai-brand-ecosystem',
+    relatedCaseId: '70mai-a810-m800',
     jdDimension: {
       zh: '高阶提案底盘 · 跨境视觉协同与 AI 原生新工具转化',
       en: 'Executive Pitch Rigor, Overseas Alignment & AI-Native Prototyping',
@@ -555,12 +558,12 @@ export const CAMPAIGN_STUDIES: CampaignStudy[] = [
     coverFallbackTag: '70mai A810 & M800',
     gallery: [
       {
-        src: '/assets/aistudio/image_2017c109.png',
+        src: './assets/aistudio/image_2017c109.png',
         label: { zh: '70mai A810 车内实景旗舰主图', en: '70mai A810 In-Car Flagship Visual' },
         fallbackTag: 'A810 In-Car Hero',
       },
       {
-        src: '/assets/aistudio/a810-photography-cropped.webp',
+        src: './assets/aistudio/a810-photography-cropped.webp',
         label: { zh: 'A810 × 中关村在线《南疆行》6,000km 实测', en: 'A810 × ZOL 6,000km Southern Xinjiang' },
         fallbackTag: 'A810 Southern Xinjiang',
       },
@@ -576,8 +579,8 @@ export const CAMPAIGN_STUDIES: CampaignStudy[] = [
       },
     ],
     challenge: {
-      zh: '4K 成为行车记录仪行业通用词，纯参数堆砌无法支撑 700–1,000 元旗舰溢价；同时首代上市中发现路测原片藏在网盘难以 5 秒验证、海外 PCWorld 评测指出双录预期差、以及双口径报价混杂导致售前流失。',
-      en: 'Commoditized "4K" specs couldn’t justify flagship pricing; initial launch also exposed 3 conversion frictions—cloud-drive raw footage friction, dual-cam expectation gaps flagged by PCWorld, and confusing SKU pricing.',
+      zh: '4K 成为行车记录仪行业通用词，纯参数堆砌无法支撑 700–1,000 元旗舰溢价；同时首代上市中发现路测原片藏在网盘难以 5 秒验证、用户评测指出双录预期差、以及双口径报价混杂导致售前流失。',
+      en: 'Commoditized "4K" specs couldn’t justify flagship pricing; initial launch also exposed 3 conversion frictions—cloud-drive raw footage friction, dual-cam expectation gaps flagged by users, and confusing SKU pricing.',
     },
     actions: [
       {
@@ -608,8 +611,8 @@ export const CAMPAIGN_STUDIES: CampaignStudy[] = [
       {
         issue: { zh: '双录预期落差', en: 'Dual-Cam Expectation' },
         gapFound: {
-          zh: '海外 PCWorld 实测指出前 4K + 后 1080P 夜间对比存在预期差',
-          en: 'PCWorld review flagged expectation gap between 4K front & 1080P rear night clarity',
+          zh: '用户实测指出前 4K + 后 1080P 夜间对比存在预期差',
+          en: 'User feedback flagged expectation gap between 4K front & 1080P rear night clarity',
         },
         actionTaken: {
           zh: '同屏呈现前后摄同场景实拍并透明标注规格边界，换取低退货与高口碑',
@@ -683,12 +686,12 @@ export const CAMPAIGN_STUDIES: CampaignStudy[] = [
     coverFallbackTag: 'Xiaomi Doorbell 4 / 4 Pro',
     gallery: [
       {
-        src: '/assets/aistudio/image_2bdee610.png',
+        src: './assets/aistudio/image_2bdee610.png',
         label: { zh: '小米智能门铃 4 Pro 超清双摄主 KV', en: 'Xiaomi Doorbell 4 Pro Hero KV' },
         fallbackTag: 'Doorbell 4 Pro KV',
       },
       {
-        src: '/assets/aistudio/image_64cb76c8.png',
+        src: './assets/aistudio/image_64cb76c8.png',
         label: { zh: '小米智能门铃 4 Pro 一图看懂宣发海报', en: 'Xiaomi Doorbell 4 Pro Launch Spec Poster' },
         fallbackTag: 'Doorbell 4 Pro Poster',
       },
@@ -762,7 +765,7 @@ export const CAMPAIGN_STUDIES: CampaignStudy[] = [
     coverFallbackTag: 'Xiaomi BW500 Global',
     gallery: [
       {
-        src: '/assets/aistudio/image_5eec116c.png',
+        src: './assets/aistudio/image_5eec116c.png',
         label: { zh: '小米室外摄像机 BW500 详情页头图', en: 'Xiaomi Outdoor Camera BW500 PDP Hero' },
         fallbackTag: 'BW500 PDP Hero',
       },
@@ -817,98 +820,26 @@ export const CAMPAIGN_STUDIES: CampaignStudy[] = [
       },
     ],
   },
-  {
-    id: '70mai-brand-ecosystem',
-    index: '04',
-    category: 'brand',
-    categoryLabel: { zh: '品牌总纲 · 4K 官网 · IP 与跨界杠杆', en: 'Brand CIS · 4K Web · IP & Barter ROI' },
-    brandLine: { zh: '70mai 全年战略 / 4K 官网 / MaiX IP / 携程与半马跨界', en: '70mai Annual CIS / 4K Website / MaiX IP / Ctrip & Marathon' },
-    title: {
-      zh: '12 章节品牌总纲、行业首个 4K 实拍官网、MaiX IP 与零现金置换 320 家门店',
-      en: '12-Chapter Brand CIS, First 4K Official Hub, MaiX Brand IP & Zero-Cash 320-Store Barter',
-    },
-    enSubtitle: '3-Tier CIS · 17 Retail Nodes · Meltwater Attribution · 20K-to-320-Store Leverage',
-    oneLineOutcome: {
-      zh: '体系化沉淀品牌资产：12 章节 CIS 总纲、17 场节点、首个 4K 官网、MaiX IP、Meltwater 舆情闭环及 2 万换 320 家门店置换模型',
-      en: 'Built enduring brand equity: 12-chapter CIS, 17 retail nodes, 4K hub, MaiX IP, Meltwater tracking & 20K-for-320-store barter model',
-    },
-    coverImage: `${PORTFOLIO_BASE}/projects/ip-marketing/character-linework.webp`,
-    coverFallbackTag: '70mai Brand Strategy',
-    gallery: [
-      {
-        src: `${PORTFOLIO_BASE}/projects/marketing-strategy/brand-events.preview.webp`,
-        label: { zh: '全年四大脉冲事件与 17 场节点总纲', en: '4 Annual Pulse Events & 17 Retail Nodes' },
-        fallbackTag: 'Annual Strategy',
-      },
-      {
-        src: `${PORTFOLIO_BASE}/projects/brand-website/images/homepage.preview.webp`,
-        label: { zh: '70mai 国内官网 0–1 重构与 4K 影像平台', en: '70mai Official Website & 4K Imaging Hub' },
-        fallbackTag: 'Official Website',
-      },
-      {
-        src: `${PORTFOLIO_BASE}/projects/ip-marketing/animation-still.preview.webp`,
-        label: { zh: '企业 IP MaiX 迈克斯 3D 与动画短片落地', en: 'MaiX Brand IP 3D & Animated Short' },
-        fallbackTag: 'MaiX IP',
-      },
-      {
-        src: `${PORTFOLIO_BASE}/projects/marketing-strategy/workflow.preview.webp`,
-        label: { zh: '市场、设计与电商跨部门审校协同规范', en: 'Cross-Team Briefing & QA Workflow SOP' },
-        fallbackTag: 'Workflow SOP',
-      },
-    ],
-    challenge: {
-      zh: '消费电子生态链品牌迈向独立高端认知时，常面临三端定位割裂、跨部门视觉审校缺标准、以及媒介预算紧张下难以撬动线下高频触点的挑战。',
-      en: 'Scaling an ecosystem hardware maker into an independent brand required unifying consumer/channel/ecosystem identity, standardizing cross-team QA, and unlocking offline visibility without paid media budgets.',
-    },
-    actions: [
-      {
-        zh: '12 章节战略总纲与 Meltwater 监测闭环：统一消费/渠道/生态三端定位与 CIS 规范，落地 4 大脉冲事件与 17 场三级配资节点；采购落地 Meltwater 监测平台按月归因声量、情感与媒体层级。',
-        en: '12-Chapter CIS & Meltwater Loop: Unified 3-tier positioning, 4 annual pulse events, 17 tiered retail nodes, and monthly Meltwater SOV/sentiment attribution.',
-      },
-      {
-        zh: '0–1 建设国内官网 4K 平台与 MaiX IP：重构官网架构并首创无修 4K 实拍验证平台；主导星际小熊 MaiX 2D/3D 规范、定制版产品、动画短片及三阶段快闪/周边运营。',
-        en: '4K Official Hub & MaiX IP: Launched the industry’s first raw 4K proof web hub and developed the MaiX character IP across 3D assets, animated film, and merch.',
-      },
-      {
-        zh: '高杠杆跨界置换与体育赛事植入：以 2 万元产品（零媒介现金）置换携程会员日「首席合作品牌」全端权益 + 北京 120 家/上海 200 家共 320 家门店广告机；同步落地 70 迈 × 上海半程马拉松医疗急救骑行队官方用车合作。',
-        en: 'Zero-Cash Barter & Sports Activation: Traded 20K RMB product stock for Ctrip Member Day chief partner app rights + 320 Beijing/Shanghai store screens; landed 70mai × Shanghai Half Marathon medical-cycling partnership.',
-      },
-    ],
-    outcomes: [
-      {
-        zh: '沉淀可复用的品牌十大印记、跨部门审校模板、4K 权威内容阵地与 Meltwater 量化监测闭环。',
-        en: 'Institutionalized brand equity pillars, QA templates, an owned 4K media hub, and monthly Meltwater attribution.',
-      },
-      {
-        zh: '跑通“产品换资源”平台级置换模型（2 万撬动 320 家门店 + ≥5 篇矩阵 + APP 冠名），为有限预算下扩圈提供可复制范式。',
-        en: 'Validated a repeatable zero-cash partnership model turning 20K RMB hardware into 320 offline store screens and full-app takeovers.',
-      },
-    ],
-    deliverables: {
-      zh: '12 章节战略与 CIS 手册 · 70mai 4K 官网 · MaiX IP 与短片 · Meltwater 监测体系 · 携程 320 门店置换与半马合作',
-      en: '12-Chapter CIS · 70mai 4K Site · MaiX IP & Film · Meltwater Tracking · Ctrip 320-Store Barter',
-    },
-    evidenceLinks: [
-      {
-        label: { zh: '市场传播策略全案', en: 'Marketing Strategy Case' },
-        url: PORTFOLIO_URLS.marketingStrategy,
-        meta: { zh: 'CIS 与协同规范', en: 'CIS & SOP' },
-      },
-      {
-        label: { zh: '70mai 品牌官网案例', en: '70mai Brand Website' },
-        url: PORTFOLIO_URLS.brandWebsite,
-        meta: { zh: '官网与 4K 平台', en: '4K Hub' },
-      },
-      {
-        label: { zh: 'MaiX IP 营销与短片', en: 'MaiX IP Marketing' },
-        url: PORTFOLIO_URLS.ipMarketing,
-        meta: { zh: 'IP 资产运营', en: 'Brand IP' },
-      },
-    ],
-  },
 ];
 
 export const SCREENING_VIDEOS: ScreeningVideoItem[] = [
+  {
+    id: 'sf-subingtian',
+    category: { zh: '4A 体育明星 15s TVC', en: '4A Sports Celebrity 15s TVC' },
+    brand: { zh: '顺丰同城 × 苏炳添', en: 'SF Intra-City × Su Bingtian' },
+    title: {
+      zh: '顺丰同城 × 苏炳添 15s 品牌 TVC',
+      en: 'SF Intra-City × Su Bingtian 15s TVC',
+    },
+    role: { zh: '4A 创意策划 · 脚本深化 · 拍摄协同', en: '4A Creative Planning · Scripting · Shoot Coord' },
+    summary: {
+      zh: '以“速度具象化”精准绑定国民短跑名将，在 15 秒黄金传播窗口内建立极强记忆钩子。',
+      en: 'Distilled speed into an unforgettable 15-second commercial hook featuring champion sprinter Su Bingtian.',
+    },
+    resolutionSpec: '1080p Full HD',
+    coverUrl: './assets/aistudio/sf-sprint-cover-hd.webp',
+    mp4Url: `${PORTFOLIO_BASE}/projects/video-tvc/curated/sf-sprint.mp4`,
+  },
   {
     id: 'a810-plus-tvc',
     category: { zh: '旗舰产品功能片 TVC', en: 'Flagship Feature Film TVC' },
@@ -923,7 +854,7 @@ export const SCREENING_VIDEOS: ScreeningVideoItem[] = [
       en: 'Targets low-light parking anxiety with crisp 1080p night footage proving clear license-plate legibility.',
     },
     resolutionSpec: '1080p Full HD',
-    coverUrl: `${PORTFOLIO_BASE}/projects/video-tvc/curated/1-cover-1120.webp`,
+    coverUrl: './assets/aistudio/a810p-cover-hd.webp',
     mp4Url: `${PORTFOLIO_BASE}/projects/product-planning/A810-Plus-TVC-1080p.mp4`,
   },
   {
@@ -940,7 +871,7 @@ export const SCREENING_VIDEOS: ScreeningVideoItem[] = [
       en: 'Translates optical sensor engineering and high-frame 4K specs into precision hardware visuals.',
     },
     resolutionSpec: 'HD Master Stream',
-    coverUrl: `${PORTFOLIO_BASE}/projects/video-tvc/curated/14-cover-1120.webp`,
+    coverUrl: './assets/aistudio/x800-cover-hd.webp',
     mp4Url: `${PORTFOLIO_BASE}/projects/product-planning/x800-marketing/super-4k.mp4`,
   },
   {
@@ -956,11 +887,13 @@ export const SCREENING_VIDEOS: ScreeningVideoItem[] = [
       zh: '跳出参数堆砌，以云南多地貌自然色彩实拍直证 4K 影像实力，复盘贡献超 400 万 PV。',
       en: 'Replaces dry specs with authentic Yunnan landscape cinematography, generating 4M+ PV (post-mortem).',
     },
-    resolutionSpec: '1080p HD',
-    coverUrl: `${PORTFOLIO_BASE}/projects/joint-promotion/yunnan-journey.preview.webp`,
+    resolutionSpec: 'Bilibili HD · 4K Source',
+    coverUrl: './assets/aistudio/yunnan-video-cover-hd.webp',
     mp4Url: `${PORTFOLIO_BASE}/projects/product-planning/m800-footage/yunnan-1080p.mp4`,
+    embedUrl:
+      'https://player.bilibili.com/player.html?bvid=BV1Lz421X7rk&cid=1454454524&page=1&high_quality=1&danmaku=0&autoplay=1&as_wide=1',
     externalUrl: 'https://www.bilibili.com/video/BV1Lz421X7rk/',
-    externalLabel: { zh: 'B站 1080p 原画', en: 'Bilibili 1080p' },
+    externalLabel: { zh: 'B站 4K 原画', en: 'Bilibili 4K Source' },
   },
   {
     id: 'a810-chenronghui',
@@ -976,25 +909,8 @@ export const SCREENING_VIDEOS: ScreeningVideoItem[] = [
       en: 'Elevated hardware imaging authority via documentary aesthetics; anchored A810’s 60M+ PV campaign.',
     },
     resolutionSpec: '720p HD Stream',
-    coverUrl: `${PORTFOLIO_BASE}/projects/video-tvc/curated/4-cover-1120.webp`,
+    coverUrl: './assets/aistudio/image_2017c109.png',
     mp4Url: `${PORTFOLIO_BASE}/projects/product-planning/a810-marketing/a810-film.mp4`,
-  },
-  {
-    id: 'sf-subingtian',
-    category: { zh: '4A 体育明星 15s TVC', en: '4A Sports Celebrity 15s TVC' },
-    brand: { zh: '顺丰同城 × 苏炳添', en: 'SF Intra-City × Su Bingtian' },
-    title: {
-      zh: '顺丰同城 × 苏炳添 15s 品牌 TVC',
-      en: 'SF Intra-City × Su Bingtian 15s TVC',
-    },
-    role: { zh: '4A 创意策划 · 脚本深化 · 拍摄协同', en: '4A Creative Planning · Scripting · Shoot Coord' },
-    summary: {
-      zh: '以“速度具象化”精准绑定国民短跑名将，在 15 秒黄金传播窗口内建立极强记忆钩子。',
-      en: 'Distilled speed into an unforgettable 15-second commercial hook featuring champion sprinter Su Bingtian.',
-    },
-    resolutionSpec: '1080p Full HD',
-    coverUrl: `${PORTFOLIO_BASE}/projects/video-tvc/curated/sf-sprint-cover-1120.webp`,
-    mp4Url: `${PORTFOLIO_BASE}/projects/video-tvc/curated/sf-sprint.mp4`,
   },
   {
     id: 'deye-haiqing',
@@ -1009,8 +925,8 @@ export const SCREENING_VIDEOS: ScreeningVideoItem[] = [
       zh: '切入家庭真实湿度痛点，借国民演员亲和力构建居家信任，完成从现场比稿中标到成片落地。',
       en: 'Turned everyday household humidity pain points into a winning live pitch and national commercial.',
     },
-    resolutionSpec: '720p HD Stream',
-    coverUrl: `${PORTFOLIO_BASE}/projects/video-tvc/curated/deye-haiqing-cover-1120.webp`,
+    resolutionSpec: 'HD Stream',
+    coverUrl: './assets/aistudio/deye-haiqing-cover-hd.webp',
     mp4Url: `${PORTFOLIO_BASE}/projects/video-tvc/curated/deye-haiqing.mp4`,
   },
   {
@@ -1026,8 +942,8 @@ export const SCREENING_VIDEOS: ScreeningVideoItem[] = [
       zh: '以星际小熊承载品牌性格，串联新品发布、定制硬件、社群互动与线下快闪记忆点。',
       en: 'Brought the MaiX brand mascot to life across launches, custom hardware editions, and community events.',
     },
-    resolutionSpec: 'HD Original Stream',
-    coverUrl: `${PORTFOLIO_BASE}/projects/ip-marketing/video-poster.webp`,
+    resolutionSpec: '1080p Full HD',
+    coverUrl: './assets/aistudio/maix-ip-cover-hd.webp',
     mp4Url: `${PORTFOLIO_BASE}/projects/ip-marketing/maix.mp4`,
   },
 ];
@@ -1041,7 +957,7 @@ export const SCREENING_POSTERS: ScreeningPosterItem[] = [
       zh: '1.3× 预算双机齐发 · 一眼看清“门前 + 地面快递”双摄差异化价值',
       en: '1.3x budget twin launch · Instant visual contrast of doorway + ground parcel dual cameras',
     },
-    imageUrl: '/assets/aistudio/image_64cb76c8.png',
+    imageUrl: './assets/aistudio/image_64cb76c8.png',
   },
   {
     id: 'a810-imx678',
@@ -1051,7 +967,7 @@ export const SCREENING_POSTERS: ScreeningPosterItem[] = [
       zh: '建筑感实拍构图与屏幕实录联动 · 直觉传达 4K 超清画质与车载安装质感',
       en: 'Architectural in-car photography pairing real screen playback with flagship industrial poise',
     },
-    imageUrl: '/assets/aistudio/image_2017c109.png',
+    imageUrl: './assets/aistudio/image_2017c109.png',
   },
   {
     id: 'x800-dark',
@@ -1081,7 +997,7 @@ export const SCREENING_POSTERS: ScreeningPosterItem[] = [
       zh: '面向海外多市场统一视觉规范输出 21 套本地化宣发海报',
       en: 'Part of a 21-poster global visual toolkit tailored for overseas channels',
     },
-    imageUrl: `${PORTFOLIO_BASE}/projects/poster-showcase/70mai-a800se-01.webp`,
+    imageUrl: './assets/aistudio/image_212d7ecc.png',
   },
   {
     id: 'fountain-2',
@@ -1553,7 +1469,7 @@ export const EVIDENCE_ARCHIVE: ArchiveEntry[] = [
     scope: { zh: '门铃 4/4Pro、BW500、A810、M800、X800、宠物系列等 12 款硬件策划与复盘', en: '12 smart hardware launch cases & post-mortems' },
     countNote: { zh: '12 款产品案例', en: '12 Product Cases' },
     url: PORTFOLIO_URLS.productPlanning,
-    previewImage: '/assets/aistudio/image_64cb76c8.png',
+    previewImage: './assets/aistudio/image_64cb76c8.png',
     imagePosition: 'top',
   },
   {
@@ -1561,7 +1477,7 @@ export const EVIDENCE_ARCHIVE: ArchiveEntry[] = [
     scope: { zh: 'A810《南疆行》6,000万+ PV、M800《云南色彩之旅》400万+ PV 及影像上海艺博会', en: 'Southern Xinjiang (60M+ PV), Yunnan Journey (4M+ PV) & Photofairs Shanghai' },
     countNote: { zh: '媒体与社媒联动', en: 'Media & Social' },
     url: PORTFOLIO_URLS.jointPromotion,
-    previewImage: `${PORTFOLIO_BASE}/projects/joint-promotion/yunnan-journey.preview.webp`,
+    previewImage: './assets/aistudio/yunnan-journey-cropped.webp',
   },
   {
     title: { zh: '市场传播策略', en: 'Marketing Strategy & CIS' },
@@ -1582,14 +1498,14 @@ export const EVIDENCE_ARCHIVE: ArchiveEntry[] = [
     scope: { zh: 'A810 Plus、顺丰苏炳添、德业海清、米家、M800/X800 等商业片与产品视频', en: 'Hardware launch films & 4A commercial TVCs' },
     countNote: { zh: '17 支视频成片', en: '17 Curated Films' },
     url: PORTFOLIO_URLS.videoTvc,
-    previewImage: `${PORTFOLIO_BASE}/projects/video-tvc/curated/sf-sprint-cover-1120.webp`,
+    previewImage: './assets/aistudio/sf-sprint-cover-hd.webp',
   },
   {
     title: { zh: '电商详情 3D 预览', en: '3D E-Commerce PDPs' },
     scope: { zh: '手机端与 PC 端产品详情长图策划（含米家宠物饮水机 2 英文详情）', en: 'Mobile & desktop PDPs including EN versions' },
     countNote: { zh: '12 套详情案例', en: '12 PDP Systems' },
     url: PORTFOLIO_URLS.productDetails,
-    previewImage: `${PORTFOLIO_BASE}/images/visual-xiaomi-cat-eye-2.webp`,
+    previewImage: './assets/aistudio/cateye-archive-16x9.webp',
   },
   {
     title: { zh: '70mai 品牌官网', en: '70mai Brand Website' },

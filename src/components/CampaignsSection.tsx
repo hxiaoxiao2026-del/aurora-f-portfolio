@@ -1,689 +1,630 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import {
-  ArrowDownRight,
-  ArrowUpRight,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  ChevronUp,
-  Maximize2,
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Maximize2 } from 'lucide-react';
 import {
   CAMPAIGN_STUDIES,
   EXTENDED_HARDWARE_SKUS,
-  UI_COPY,
+  type BiText,
   type CampaignCategory,
   type Lang,
   type LightboxAsset,
 } from '../data/dossierData';
-import { CreativeRoiSchematic } from './CreativeRoiSchematic';
 import { SafeImage } from './SafeImage';
 
 interface CampaignsSectionProps {
   lang: Lang;
-  onOpenLightbox: (asset: LightboxAsset) => void;
-  focusedCase?: { id: string; seq: number } | null;
+  onOpenCampaign: (id: string) => void;
+  onOpenLightbox: (
+    assetOrItems: LightboxAsset | LightboxAsset[],
+    startIndex?: number
+  ) => void;
 }
 
-const FILTER_OPTIONS: { id: CampaignCategory; label: { zh: string; en: string } }[] = [
-  { id: 'all', label: { zh: '全部 4 组战役', en: 'All 4 Campaigns' } },
-  { id: 'launch', label: { zh: '重点新品上市', en: 'Flagship Launches' } },
-  { id: 'execution', label: { zh: '高压攻坚与供应商', en: 'Crisis & Vendors' } },
-  { id: 'brand', label: { zh: '联合宣发与品牌资产', en: 'Co-Branding & Brand' } },
+interface ConciseCardMeta {
+  metric: BiText;
+  shortTitle: BiText;
+  shortSubtitle: BiText;
+}
+
+const CONCISE_CARD_META: Record<string, ConciseCardMeta> = {
+  '70mai-a810-m800': {
+    metric: {
+      zh: '6,000万+ PV · 京东 +269.85%',
+      en: '60M+ PV · JD +269.85%',
+    },
+    shortTitle: {
+      zh: '70mai A810 / M800 旗舰影像',
+      en: '70mai A810 / M800 Flagship',
+    },
+    shortSubtitle: {
+      zh: '光学巨幕首发与六维复盘，驱动首月京东转化达 5.03%',
+      en: 'Optical launch & 6-dim audit lifting JD launch conversion to 5.03%',
+    },
+  },
+  'xiaomi-doorbell-4': {
+    metric: {
+      zh: '1.3× 预算 · 提前 1 个月',
+      en: '1.3x Budget · 1 Mo Early',
+    },
+    shortTitle: {
+      zh: '小米智能门铃 4 / 4 Pro 双发',
+      en: 'Xiaomi Doorbell 4 / 4 Pro',
+    },
+    shortSubtitle: {
+      zh: '模块化 3D 复用，按红线交付双机视觉与全套包材',
+      en: 'Modular 3D reuse delivering twin visuals & print packaging early',
+    },
+  },
+  'xiaomi-bw500': {
+    metric: {
+      zh: '4 品并发 · 一次过审',
+      en: '4 Concurrent · 1st-Pass QA',
+    },
+    shortTitle: {
+      zh: '小米室外摄像机 BW500 全球线',
+      en: 'Xiaomi BW500 CN & Global',
+    },
+    shortSubtitle: {
+      zh: '中途接盘启动熔断换商，守住国内与 Global 同步验收',
+      en: 'Mid-cycle Tier-1 vendor failover securing CN & Global sign-off',
+    },
+  },
+};
+
+interface AuditRow {
+  dimension: BiText;
+  painPoint: BiText;
+  action: BiText;
+  result: BiText;
+}
+
+const METHODOLOGY_AUDIT_ROWS: AuditRow[] = [
+  {
+    dimension: { zh: '01 · 证据验证摩擦', en: '01 · Proof Friction' },
+    painPoint: {
+      zh: '6,000km 原片藏于网盘外链，高意向用户 5 秒内无法直证夜视画质',
+      en: '6,000km raw files hidden in cloud links; buyers could not verify night clarity in 5s',
+    },
+    action: {
+      zh: '卖点旁直接嵌入高能实拍对比短切片，并透明标注测试照度与车速',
+      en: 'Embedded short side-by-side night clips directly beside claims with test footnotes',
+    },
+    result: {
+      zh: 'A810 Pro 首月跳出率 -18.20%',
+      en: 'Bounce rate -18.20% (49.16%)',
+    },
+  },
+  {
+    dimension: { zh: '02 · 双录预期落差', en: '02 · Dual-Cam Clarity' },
+    painPoint: {
+      zh: '用户评测指出前 4K / 后 1080P 夜间画质存在预期落差',
+      en: 'Users flagged expectation gap between 4K front & 1080P rear night clarity',
+    },
+    action: {
+      zh: '商详同屏呈现前后摄同场景实拍对比，严守「能演示 vs 能承诺」边界',
+      en: 'Showed simultaneous front/rear test frames with transparent spec boundaries',
+    },
+    result: {
+      zh: '天猫转化 2.76%（+115.63%）',
+      en: 'Tmall conversion 2.76% (+115.63%)',
+    },
+  },
+  {
+    dimension: { zh: '03 · 报价与 SKU 混杂', en: '03 · SKU Pricing UX' },
+    painPoint: {
+      zh: '首发与预售双口径报价并存，后摄与降压线配件总价未在一屏说清',
+      en: 'Split launch quotes obscured rear-cam & hardwire bundle total cost',
+    },
+    action: {
+      zh: '重构「可实现场景 + 必需配件 + 透明总价」对照卡缩短决策链路',
+      en: 'Built unified "scenario + required kit + total price" comparison cards',
+    },
+    result: {
+      zh: '京东转化 5.03%（+269.85%）',
+      en: 'JD conversion 5.03% (+269.85%)',
+    },
+  },
+  {
+    dimension: { zh: '04 · 双旗舰预算复用', en: '04 · Twin-SKU Reuse' },
+    painPoint: {
+      zh: '门铃 4 / 4 Pro 双生款预算紧缩，上市窗口提前 1 个月且新增包材任务',
+      en: 'Adjacent Doorbell 4 / 4 Pro faced tight budget, 1-month pull-in & print art',
+    },
+    action: {
+      zh: '搭建模块化光影与 3D 镜头分层复用机制，W1–W8 前置锁专色打样',
+      en: 'Shared modular lighting rigs & 3D scenes; front-loaded W1–W8 packaging QA',
+    },
+    result: {
+      zh: '1.3× 单品预算提前 1 月双发',
+      en: '1.3x budget twin launch, 1 mo early',
+    },
+  },
+  {
+    dimension: { zh: '05 · 供应商质量熔断', en: '05 · Vendor Failover' },
+    painPoint: {
+      zh: 'BW500 4 品并发中途接盘，原制作方材质渲染红灯致小米审核受阻',
+      en: 'BW500 inherited mid-cycle; incumbent render defects stalled Xiaomi brand audit',
+    },
+    action: {
+      zh: '直连小米项目组对齐标准，触发一级供应商熔断替换预案高密盯审',
+      en: 'Aligned directly with Xiaomi audit leads and executed Tier-1 vendor failover',
+    },
+    result: {
+      zh: '国内众筹与 Global 一次过审',
+      en: 'First-pass CN & Global sign-off',
+    },
+  },
 ];
-
-function renderHighlightedPoint(text: string) {
-  const cnIdx = text.indexOf('：');
-  if (cnIdx > 0 && cnIdx < 24) {
-    return (
-      <>
-        <strong className="font-semibold text-[#0C0D10]">
-          {text.slice(0, cnIdx + 1)}
-        </strong>
-        {text.slice(cnIdx + 1)}
-      </>
-    );
-  }
-  const enIdx = text.indexOf(': ');
-  if (enIdx > 0 && enIdx < 36) {
-    return (
-      <>
-        <strong className="font-semibold text-[#0C0D10]">
-          {text.slice(0, enIdx + 1)}
-        </strong>
-        {text.slice(enIdx + 1)}
-      </>
-    );
-  }
-  return text;
-}
 
 export function CampaignsSection({
   lang,
+  onOpenCampaign,
   onOpenLightbox,
-  focusedCase,
 }: CampaignsSectionProps) {
-  const [activeFilter, setActiveFilter] = useState<CampaignCategory>('all');
-  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
-  const skuTrackRef = useRef<HTMLDivElement | null>(null);
-
-  const scrollSkuTrack = (direction: 'prev' | 'next') => {
-    const track = skuTrackRef.current;
-    if (!track) return;
-    const distance = Math.max(280, Math.floor(track.clientWidth * 0.72));
-    track.scrollBy({
-      left: direction === 'next' ? distance : -distance,
-      behavior: 'smooth',
-    });
-  };
-
-  useEffect(() => {
-    if (!focusedCase) return;
-    setActiveFilter('all');
-    setExpandedIds((prev) => ({ ...prev, [focusedCase.id]: true }));
-    const raf = window.requestAnimationFrame(() => {
-      const target = document.getElementById(`case-${focusedCase.id}`);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
-    return () => window.cancelAnimationFrame(raf);
-  }, [focusedCase]);
+  const [activeCategory, setActiveCategory] =
+    useState<CampaignCategory>('all');
 
   const filteredCampaigns =
-    activeFilter === 'all'
+    activeCategory === 'all'
       ? CAMPAIGN_STUDIES
-      : CAMPAIGN_STUDIES.filter((item) => item.category === activeFilter);
+      : CAMPAIGN_STUDIES.filter((item) => item.category === activeCategory);
 
-  const toggleExpand = (id: string) => {
-    setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
-
-  const allFilteredExpanded =
-    filteredCampaigns.length > 0 &&
-    filteredCampaigns.every((item) => Boolean(expandedIds[item.id]));
-
-  const toggleAllFiltered = () => {
-    const nextState = !allFilteredExpanded;
-    setExpandedIds((prev) => {
-      const updated = { ...prev };
-      for (const item of filteredCampaigns) {
-        updated[item.id] = nextState;
-      }
-      return updated;
-    });
-  };
-
-  const handleSelectCase = (id: string) => {
-    setActiveFilter('all');
-    setExpandedIds((prev) => ({ ...prev, [id]: true }));
-    window.requestAnimationFrame(() => {
-      const target = document.getElementById(`case-${id}`);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
-  };
+  const filters: { id: CampaignCategory; label: string }[] = [
+    { id: 'all', label: lang === 'zh' ? '全部 3 组' : 'All (3)' },
+    { id: 'launch', label: lang === 'zh' ? '新品上市' : 'Launches' },
+    { id: 'execution', label: lang === 'zh' ? '高压风控' : 'Governance' },
+    { id: 'brand', label: lang === 'zh' ? '跨界影像' : 'Flagship Imaging' },
+  ];
 
   return (
     <section
       id="campaigns"
-      className="border-b border-[#DFDDD6] bg-[#F1EFEA] py-16 sm:py-24 lg:py-28"
+      className="scroll-mt-[66px] border-t border-[#E6EDF6] bg-white py-18 sm:py-24"
     >
-      <div className="mx-auto max-w-[1220px] px-4 sm:px-6 lg:px-8">
-        {/* Header + Architectural Filter Bar */}
-        <div className="flex flex-col justify-between gap-6 border-b border-[#DFDDD6] pb-8 lg:flex-row lg:items-end">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        {/* Two-Tone Header + Segmented Category Filter */}
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs font-medium tracking-wider text-[#1D3B66]">
-              {UI_COPY.sections.campaignsKicker[lang]}
+            <p className="font-mono text-xs font-semibold tracking-[0.08em] text-[#1449B8] uppercase tabular-nums">
+              03 · FLAGSHIP CAMPAIGNS
             </p>
-            <h2 className="mt-3 font-serif text-3xl font-semibold leading-[1.18] tracking-tight text-[#0C0D10] sm:text-[36px]">
-              {UI_COPY.sections.campaignsTitle[lang]}
+            <h2 className="mt-2.5 text-[clamp(1.75rem,3vw,2.55rem)] font-extrabold leading-[1.18] tracking-[-0.03em] text-[#12151C]">
+              {lang === 'zh' ? (
+                <>
+                  3 组代表战役：
+                  <span className="text-[#D4830A]">从视觉定调到高 ROI 增长</span>
+                </>
+              ) : (
+                <>
+                  Three Flagship Campaigns:{' '}
+                  <span className="text-[#D4830A]">Visual Craft to ROI</span>
+                </>
+              )}
             </h2>
-            <p className="mt-3.5 text-sm leading-[1.8] text-[#5A5955]">
-              {UI_COPY.sections.campaignsSubtitle[lang]}
+            <p className="mt-3 text-[14.5px] leading-[1.75] text-[#525D70]">
+              {lang === 'zh'
+                ? '外层保留白底产品印样、核心数据与一句话副标题；点击任意战役打开完整四段式复盘弹窗与原案图集。'
+                : 'Curated white-background hardware plates with audited metrics—open any campaign for the full 4-part post-mortem modal.'}
             </p>
           </div>
 
           <div
             role="tablist"
-            aria-label={lang === 'zh' ? '按维度筛选代表战役' : 'Filter campaigns'}
-            className="flex flex-wrap items-center gap-1 rounded-full border border-[#DFDDD6] bg-[#F9F8F5] p-1"
+            aria-label={lang === 'zh' ? '按战役类型筛选' : 'Filter campaigns'}
+            className="inline-flex w-fit flex-wrap items-center gap-1 rounded-full border border-[#E6EDF6] bg-[#F3F7FD] p-1.5"
           >
-            {FILTER_OPTIONS.map((option) => {
-              const isActive = activeFilter === option.id;
+            {filters.map((f) => {
+              const isSelected = activeCategory === f.id;
               return (
                 <button
-                  key={option.id}
+                  key={f.id}
                   role="tab"
                   type="button"
-                  aria-selected={isActive}
-                  onClick={() => setActiveFilter(option.id)}
-                  className={`min-h-[36px] rounded-full px-4 py-1.5 text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 ${
-                    isActive
-                      ? 'bg-[#0C0D10] text-[#F9F8F5]'
-                      : 'text-[#5A5955] hover:bg-[#F1EFEA] hover:text-[#0C0D10]'
+                  aria-selected={isSelected}
+                  onClick={() => setActiveCategory(f.id)}
+                  className={`inline-flex min-h-[36px] items-center rounded-full px-4 py-1 text-xs font-semibold transition-all duration-200 active:scale-95 whitespace-nowrap shrink-0 ${
+                    isSelected
+                      ? 'bg-[#12151C] text-white shadow-[0_8px_20px_-10px_rgba(18,21,28,0.4)]'
+                      : 'text-[#525D70] hover:bg-white/75 hover:text-[#12151C]'
                   }`}
                 >
-                  {option.label[lang]}
+                  {f.label}
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Trakyo-Inspired Creative-to-ROI Attribution Blueprint */}
-        <CreativeRoiSchematic lang={lang} onSelectCase={handleSelectCase} />
+        {/* 1 Wide + N Two-Column Campaign Exhibition Grid */}
+        <div className="mt-9">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`${activeCategory}-${lang}`}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              className="grid grid-cols-1 gap-6 lg:grid-cols-2"
+            >
+              {filteredCampaigns.map((study, idx) => {
+                const concise = CONCISE_CARD_META[study.id];
+                const isLeadBanner =
+                  idx === 0 &&
+                  (activeCategory === 'all' || filteredCampaigns.length === 1);
 
-        {/* Index Count Line + One-Click Expand/Collapse All */}
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-[#5A5955] tabular-nums">
-          <span>
-            {lang === 'zh'
-              ? `当前呈现 ${filteredCampaigns.length} / ${CAMPAIGN_STUDIES.length} 组代表战役`
-              : `Displaying ${filteredCampaigns.length} of ${CAMPAIGN_STUDIES.length} campaign plates`}
-          </span>
-          <button
-            type="button"
-            onClick={toggleAllFiltered}
-            className="inline-flex min-h-[34px] items-center gap-1.5 font-sans text-xs font-semibold text-[#1D3B66] transition-colors duration-150 hover:text-[#0C0D10]"
-          >
-            <span>
-              {allFilteredExpanded
-                ? lang === 'zh'
-                  ? '一键全部收起'
-                  : 'Collapse All'
-                : lang === 'zh'
-                  ? '一键全部展开'
-                  : 'Expand All'}
-            </span>
-            {allFilteredExpanded ? (
-              <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
-            ) : (
-              <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-            )}
-          </button>
-        </div>
-
-        {/* Monograph Campaign Plates */}
-        <div className="mt-6 space-y-8">
-          {filteredCampaigns.map((study) => {
-            const isExpanded = Boolean(expandedIds[study.id]);
-            return (
-              <article
-                key={study.id}
-                id={`case-${study.id}`}
-                className="editorial-card-lift scroll-mt-20 border border-[#DFDDD6] bg-[#F9F8F5]"
-              >
-                {/* Top Asymmetric Summary Plate */}
-                <div className="grid grid-cols-1 lg:grid-cols-12">
-                  {/* Visual Plate Column (5 cols) with Pure-White Studio Presentation */}
-                  <div className="flex flex-col border-b border-[#DFDDD6] bg-white lg:col-span-5 lg:border-r lg:border-b-0">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        onOpenLightbox({
-                          src: study.coverImage,
-                          title: study.title[lang],
-                          caption: study.brandLine[lang],
-                          fallbackTag: study.coverFallbackTag,
-                          evidenceUrl: study.evidenceLinks[0]?.url,
-                          evidenceLabel: study.evidenceLinks[0]?.label[lang],
-                        })
-                      }
-                      aria-label={
-                        lang === 'zh'
-                          ? `放大查看 ${study.brandLine.zh} 配图`
-                          : `Enlarge visual for ${study.brandLine.en}`
-                      }
-                      className="group relative flex flex-1 min-h-[230px] w-full items-center justify-center overflow-hidden bg-white text-left sm:min-h-[260px]"
+                if (isLeadBanner) {
+                  return (
+                    <article
+                      key={study.id}
+                      id={`case-${study.id}`}
+                      className="gallery-card gallery-card-hover overflow-hidden rounded-[26px] lg:col-span-2"
                     >
-                      <SafeImage
-                        src={study.coverImage}
-                        alt={study.brandLine[lang]}
-                        fallbackTag={study.coverFallbackTag}
-                        tone="light"
-                        containerClassName="flex h-[230px] w-full items-center justify-center bg-white sm:h-[260px]"
-                        className="h-full w-full object-contain p-5 transition-transform duration-300 group-hover:scale-[1.04] sm:p-7"
-                      />
-                      <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 border border-[#DFDDD6] bg-[#F9F8F5]/95 px-2.5 py-1.5 font-mono text-[11px] text-[#0C0D10] backdrop-blur-xs transition-colors duration-150 group-hover:border-[#0C0D10] group-hover:bg-[#0C0D10] group-hover:text-[#F9F8F5]">
-                        <Maximize2 className="h-3 w-3" aria-hidden="true" />
-                        <span>{lang === 'zh' ? '放大检视' : 'Inspect'}</span>
-                      </span>
-                    </button>
-
-                    {/* Museum-Style Figure Caption Strip */}
-                    <div className="flex items-center justify-between gap-3 border-t border-[#DFDDD6] bg-[#F9F8F5] px-4 py-2.5 text-xs">
-                      <span className="truncate font-serif italic text-[#5A5955]">
-                        Fig. {study.index} — {study.brandLine[lang]}
-                      </span>
-                      <span className="font-mono text-[10px] text-[#1D3B66] whitespace-nowrap shrink-0">
-                        Plate {study.index}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Narrative Briefing Column (7 cols) */}
-                  <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
-                    <div>
-                      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#EAE8E1] pb-3">
-                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#5A5955]">
-                          <span className="font-serif text-lg font-medium text-[#1D3B66] tabular-nums">
-                            {study.index}
-                          </span>
-                          <span aria-hidden="true">/</span>
-                          <span className="font-medium text-[#0C0D10]">
-                            {study.categoryLabel[lang]}
-                          </span>
-                        </div>
-                        <span className="font-mono text-[11px] text-[#5A5955]">
-                          {study.brandLine[lang]}
-                        </span>
-                      </div>
-
-                      <h3 className="mt-4 text-xl font-bold leading-snug tracking-tight text-[#0C0D10] sm:text-[23px]">
-                        {study.title[lang]}
-                      </h3>
-
-                      {/* Key Outcome Highlight */}
-                      <div className="mt-4 border border-[#DFDDD6] bg-[#F1EFEA]/75 px-4 py-3.5 text-sm leading-relaxed text-[#0C0D10]">
-                        <span className="font-mono text-[11px] font-medium tracking-wide text-[#1D3B66]">
-                          {lang === 'zh' ? '核心战果 · ' : 'OUTCOME · '}
-                        </span>
-                        <span>{study.oneLineOutcome[lang]}</span>
-                      </div>
-
-                      <p className="mt-3.5 line-clamp-1 text-xs text-[#5A5955]">
-                        <span className="font-semibold text-[#35363A]">
-                          {lang === 'zh' ? '核心交付：' : 'Deliverables: '}
-                        </span>
-                        {study.deliverables[lang]}
-                      </p>
-                    </div>
-
-                    {/* Action Bar */}
-                    <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#EAE8E1] pt-5">
-                      <button
-                        type="button"
-                        onClick={() => toggleExpand(study.id)}
-                        aria-expanded={isExpanded}
-                        className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[#0C0D10] bg-[#F9F8F5] px-5 py-2 text-xs font-semibold tracking-wide text-[#0C0D10] transition-colors duration-150 hover:bg-[#0C0D10] hover:text-[#F9F8F5] whitespace-nowrap shrink-0"
-                      >
-                        <span>
-                          {isExpanded
-                            ? lang === 'zh'
-                              ? '收起完整复盘'
-                              : 'Collapse Dossier'
-                            : lang === 'zh'
-                              ? '展开完整复盘与图集'
-                              : 'Read Full Dossier'}
-                        </span>
-                        {isExpanded ? (
-                          <ChevronUp className="h-4 w-4" aria-hidden="true" />
-                        ) : (
-                          <ChevronDown className="h-4 w-4" aria-hidden="true" />
-                        )}
-                      </button>
-
-                      <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-                        {study.evidenceLinks.slice(0, 2).map((link) => {
-                          const isInternal = link.url.startsWith('#');
-                          return (
-                            <a
-                              key={`${study.id}-${link.url}-${link.label.en}`}
-                              href={link.url}
-                              target={isInternal ? undefined : '_blank'}
-                              rel={isInternal ? undefined : 'noopener noreferrer'}
-                              className="inline-flex min-h-[38px] items-center gap-1 border-b border-[#1D3B66]/35 pb-0.5 text-xs font-semibold text-[#1D3B66] transition-colors duration-150 hover:border-[#0C0D10] hover:text-[#0C0D10] whitespace-nowrap shrink-0"
-                            >
-                              <span>{link.label[lang]}</span>
-                              {isInternal ? (
-                                <ArrowDownRight
-                                  className="h-3.5 w-3.5"
-                                  aria-hidden="true"
-                                />
-                              ) : (
-                                <ArrowUpRight
-                                  className="h-3.5 w-3.5"
-                                  aria-hidden="true"
-                                />
-                              )}
-                            </a>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Expanded Inline Monograph Dossier (Trakyo-Style Smooth Height Accordion) */}
-                <AnimatePresence initial={false}>
-                  {isExpanded && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                      className="overflow-hidden border-t border-[#DFDDD6] bg-[#F9F8F5]"
-                    >
-                      <div className="px-6 py-7 sm:px-8 sm:py-8">
-                    <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
-                      {/* Left: Challenge Context, Strategy Actions & Verified Outcomes */}
-                      <div className="space-y-6 lg:col-span-7">
-                        <div className="border border-[#DFDDD6] bg-[#F1EFEA]/50 px-4 py-3.5 text-sm leading-[1.78] text-[#35363A]">
-                          <span className="font-semibold text-[#0C0D10]">
-                            {lang === 'zh' ? '背景与难点：' : 'Challenge: '}
-                          </span>
-                          {study.challenge[lang]}
+                      <div className="grid grid-cols-1 lg:grid-cols-12">
+                        {/* Left 6 Cols: Pure-White Product Cutout Stage */}
+                        <div className="relative border-b border-[#E6EDF6] bg-white p-6 sm:p-8 lg:col-span-6 lg:border-r lg:border-b-0">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onOpenLightbox(
+                                [
+                                  {
+                                    src: study.coverImage,
+                                    title: study.brandLine[lang],
+                                    caption: study.oneLineOutcome[lang],
+                                    fallbackTag: study.coverFallbackTag,
+                                  },
+                                  ...study.gallery.map((g) => ({
+                                    src: g.src,
+                                    title: g.label[lang],
+                                    caption: study.brandLine[lang],
+                                    fallbackTag: g.fallbackTag,
+                                  })),
+                                ],
+                                0
+                              )
+                            }
+                            className="group relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-[20px] border border-[#E6EDF6] bg-white p-6"
+                            aria-label={
+                              lang === 'zh'
+                                ? `大图查看 ${study.brandLine.zh}`
+                                : `Inspect ${study.brandLine.en}`
+                            }
+                          >
+                            <SafeImage
+                              src={study.coverImage}
+                              alt={study.title[lang]}
+                              fallbackTag={study.coverFallbackTag}
+                              tone="light"
+                              containerClassName="h-full w-full bg-white"
+                              className="h-full w-full object-contain object-center transition-transform duration-300 group-hover:scale-[1.03]"
+                            />
+                            <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full border border-[#DCE6F5] bg-white/95 px-3 py-1 font-mono text-[10.5px] font-medium text-[#12151C] shadow-xs">
+                              <Maximize2 className="h-3 w-3 text-[#1449B8]" aria-hidden="true" />
+                              <span>{lang === 'zh' ? '检视原图' : 'Inspect'}</span>
+                            </span>
+                          </button>
                         </div>
 
-                        <div>
-                          <h4 className="font-mono text-xs font-medium tracking-wider text-[#1D3B66]">
-                            {lang === 'zh'
-                              ? '策略判断与跨端协同动作'
-                              : 'STRATEGY & CROSS-FUNCTIONAL ACTIONS'}
-                          </h4>
-                          <ul className="mt-3.5 space-y-3 text-sm leading-[1.8] text-[#22242A]">
-                            {study.actions.map((action, idx) => (
-                              <li key={idx} className="flex gap-3.5">
-                                <span className="font-serif text-base font-medium text-[#1D3B66] tabular-nums">
-                                  0{idx + 1}.
-                                </span>
-                                <span>{renderHighlightedPoint(action[lang])}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-
-                        <div className="border-t border-[#EAE8E1] pt-5">
-                          <h4 className="font-mono text-xs font-medium tracking-wider text-[#1D3B66]">
-                            {lang === 'zh'
-                              ? '核心业务成果'
-                              : 'KEY BUSINESS OUTCOMES'}
-                          </h4>
-                          <ul className="mt-3 space-y-2.5 text-sm leading-[1.8] text-[#22242A]">
-                            {study.outcomes.map((outcome, idx) => (
-                              <li key={idx} className="flex gap-3">
-                                <span
-                                  aria-hidden="true"
-                                  className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-[#0C0D10]"
-                                />
-                                <span>{renderHighlightedPoint(outcome[lang])}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-
-                        {study.frictionFixes && study.frictionFixes.length > 0 && (
-                          <div className="border-t border-[#EAE8E1] pt-5">
-                            <div className="flex flex-wrap items-baseline justify-between gap-2">
-                              <h4 className="font-mono text-xs font-medium tracking-wider text-[#1D3B66]">
-                                {lang === 'zh'
-                                  ? '「能演示 vs 能承诺」转化摩擦修复对照表'
-                                  : 'CONVERSION FRICTION AUDIT ("DEMO VS. PROMISE")'}
-                              </h4>
-                              <span className="font-mono text-[10px] text-[#5A5955]">
-                                {lang === 'zh'
-                                  ? '反哺 A810 Pro 首月 +269.85%'
-                                  : 'Drove +269.85% JD Lift'}
+                        {/* Right 6 Cols: Low-Density High-Impact Summary */}
+                        <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6">
+                          <div>
+                            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs tabular-nums">
+                              <span className="font-semibold text-[#D4830A]">
+                                {study.index} ·{' '}
+                                {lang === 'zh' ? '旗舰头号战役' : 'LEAD FLAGSHIP'}
+                              </span>
+                              <span className="text-[#7D889B]">
+                                {study.categoryLabel[lang]}
                               </span>
                             </div>
 
-                            <div className="mt-3 divide-y divide-[#DFDDD6] border border-[#DFDDD6] bg-[#F1EFEA]/55">
-                              {study.frictionFixes.map((row, idx) => (
-                                <div
-                                  key={row.issue.en}
-                                  className="grid grid-cols-1 gap-2 p-3.5 text-xs leading-relaxed sm:grid-cols-12 sm:gap-4"
-                                >
-                                  <div className="font-semibold text-[#0C0D10] sm:col-span-3">
-                                    <span className="mr-1.5 font-mono text-[11px] text-[#1D3B66] tabular-nums">
-                                      0{idx + 1}.
-                                    </span>
-                                    {row.issue[lang]}
-                                  </div>
-                                  <div className="text-[#5A5955] sm:col-span-4">
-                                    <span className="font-semibold text-[#35363A]">
-                                      {lang === 'zh' ? '痛点：' : 'Gap: '}
-                                    </span>
-                                    {row.gapFound[lang]}
-                                  </div>
-                                  <div className="text-[#0C0D10] sm:col-span-5">
-                                    <span className="font-semibold text-[#1D3B66]">
-                                      {lang === 'zh' ? '改版：' : 'Fix: '}
-                                    </span>
-                                    {row.actionTaken[lang]}
-                                  </div>
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-                        )}
-
-                        <div className="space-y-1.5 border-t border-[#EAE8E1] pt-4 text-xs leading-relaxed text-[#5A5955]">
-                          <p>
-                            <span className="font-semibold text-[#0C0D10]">
-                              {lang === 'zh' ? '交付清单：' : 'Deliverables: '}
-                            </span>
-                            {study.deliverables[lang]}
-                          </p>
-                          {study.attributionNote && (
-                            <p className="font-medium text-[#1D3B66]">
-                              {study.attributionNote[lang]}
+                            <p className="mt-5 font-mono text-2xl font-bold tracking-[-0.02em] text-[#1449B8] tabular-nums sm:text-[26px]">
+                              {concise?.metric[lang]}
                             </p>
-                          )}
+
+                            <h3 className="mt-2.5 text-2xl font-extrabold leading-[1.24] tracking-[-0.028em] text-[#12151C] sm:text-[28px]">
+                              {concise?.shortTitle[lang] ?? study.title[lang]}
+                            </h3>
+
+                            <p className="mt-3 text-[15px] leading-[1.72] text-[#525D70]">
+                              {concise?.shortSubtitle[lang] ??
+                                study.oneLineOutcome[lang]}
+                            </p>
+
+                            <p className="mt-5 border-t border-[#E6EDF6] pt-4 text-xs leading-relaxed text-[#7D889B]">
+                              {study.enSubtitle}
+                            </p>
+                          </div>
+
+                          <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#E6EDF6] pt-5">
+                            <span className="font-mono text-[11px] text-[#7D889B] tabular-nums">
+                              {lang === 'zh'
+                                ? `含 4 段式复盘 · ${study.gallery.length} 张物料印样`
+                                : `4-Part Audit · ${study.gallery.length} Plates`}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => onOpenCampaign(study.id)}
+                              className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#12151C] px-5 text-xs font-semibold text-white transition-all duration-200 hover:bg-[#1449B8] active:scale-95 whitespace-nowrap shrink-0"
+                            >
+                              <span>
+                                {lang === 'zh'
+                                  ? '查看完整四段式复盘'
+                                  : 'Open 4-Part Post-Mortem'}
+                              </span>
+                              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                            </button>
+                          </div>
                         </div>
                       </div>
+                    </article>
+                  );
+                }
 
-                      {/* Right: Curated Plates & Linked Archive Proof */}
-                      <div className="flex flex-col justify-between gap-6 lg:col-span-5">
-                        <div>
-                          <h4 className="font-mono text-xs font-medium tracking-wider text-[#1D3B66]">
-                            {lang === 'zh'
-                              ? '真实物料印样（点击放大）'
-                              : 'PORTFOLIO PLATES (TAP TO INSPECT)'}
-                          </h4>
-                          <div className="mt-3.5 grid grid-cols-2 gap-3">
-                            {study.gallery.map((media, idx) => (
-                              <button
-                                key={media.src}
-                                type="button"
-                                onClick={() =>
-                                  onOpenLightbox({
-                                    src: media.src,
-                                    title: media.label[lang],
-                                    caption: study.brandLine[lang],
-                                    fallbackTag: media.fallbackTag,
-                                    evidenceUrl: study.evidenceLinks[0]?.url,
-                                    evidenceLabel:
-                                      study.evidenceLinks[0]?.label[lang],
-                                  })
-                                }
-                                className="group overflow-hidden border border-[#DFDDD6] bg-[#0C0D10] text-left transition-colors duration-150 hover:border-[#1D3B66]"
-                              >
-                                <SafeImage
-                                  src={media.src}
-                                  alt={media.label[lang]}
-                                  fallbackTag={media.fallbackTag}
-                                  tone="dark"
-                                  containerClassName="aspect-[16/10] w-full"
-                                  className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 ${
-                                    media.src.includes('image_64cb76c8')
-                                      ? 'object-top'
-                                      : 'object-center'
-                                  }`}
-                                />
-                                <div className="bg-[#F9F8F5] px-2.5 py-2">
-                                  <p className="font-mono text-[10px] text-[#1D3B66] tabular-nums">
-                                    Fig. {study.index}.{idx + 1}
-                                  </p>
-                                  <p className="mt-0.5 truncate text-[11px] font-medium text-[#0C0D10]">
-                                    {media.label[lang]}
-                                  </p>
-                                </div>
-                              </button>
-                            ))}
-                          </div>
+                return (
+                  <article
+                    key={study.id}
+                    id={`case-${study.id}`}
+                    className="gallery-card gallery-card-hover flex flex-col justify-between overflow-hidden rounded-[24px]"
+                  >
+                    {/* Pure-White Product Plate Top Stage */}
+                    <div className="border-b border-[#E6EDF6] bg-white p-5 sm:p-6">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onOpenLightbox(
+                            [
+                              {
+                                src: study.coverImage,
+                                title: study.brandLine[lang],
+                                caption: study.oneLineOutcome[lang],
+                                fallbackTag: study.coverFallbackTag,
+                              },
+                              ...study.gallery.map((g) => ({
+                                src: g.src,
+                                title: g.label[lang],
+                                caption: study.brandLine[lang],
+                                fallbackTag: g.fallbackTag,
+                              })),
+                            ],
+                            0
+                          )
+                        }
+                        className="group relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-[18px] border border-[#E6EDF6] bg-white p-5"
+                        aria-label={
+                          lang === 'zh'
+                            ? `大图查看 ${study.brandLine.zh}`
+                            : `Inspect ${study.brandLine.en}`
+                        }
+                      >
+                        <SafeImage
+                          src={study.coverImage}
+                          alt={study.title[lang]}
+                          fallbackTag={study.coverFallbackTag}
+                          tone="light"
+                          containerClassName="h-full w-full bg-white"
+                          className="h-full w-full object-contain object-center transition-transform duration-300 group-hover:scale-[1.03]"
+                        />
+                        <span className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-full border border-[#DCE6F5] bg-white/95 px-2.5 py-1 font-mono text-[10px] font-medium text-[#12151C] shadow-xs">
+                          <Maximize2 className="h-3 w-3 text-[#1449B8]" aria-hidden="true" />
+                          <span>{lang === 'zh' ? '大图' : 'Zoom'}</span>
+                        </span>
+                      </button>
+                    </div>
+
+                    {/* Crisp Low-Density Meta + Progressive Disclosure Trigger */}
+                    <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+                      <div>
+                        <div className="flex items-center justify-between gap-2 font-mono text-[11px] tabular-nums">
+                          <span className="font-semibold text-[#D4830A]">
+                            {study.index}
+                          </span>
+                          <span className="truncate text-[#7D889B]">
+                            {study.categoryLabel[lang]}
+                          </span>
                         </div>
 
-                        <div className="border-t border-[#EAE8E1] pt-4">
-                          <p className="font-mono text-[11px] font-medium tracking-wider text-[#5A5955]">
-                            {lang === 'zh'
-                              ? '关联完整作品集案例'
-                              : 'LINKED PORTFOLIO CASES'}
-                          </p>
-                          <div className="mt-2.5 divide-y divide-[#EAE8E1] border-y border-[#EAE8E1]">
-                            {study.evidenceLinks.map((link) => {
-                              const isInternal = link.url.startsWith('#');
-                              return (
-                                <a
-                                  key={`${study.id}-expanded-${link.url}-${link.label.en}`}
-                                  href={link.url}
-                                  target={isInternal ? undefined : '_blank'}
-                                  rel={isInternal ? undefined : 'noopener noreferrer'}
-                                  className="flex min-h-[42px] items-center justify-between py-2.5 text-xs transition-colors duration-150 hover:text-[#1D3B66]"
-                                >
-                                  <span className="font-medium text-[#0C0D10]">
-                                    {link.label[lang]}
-                                  </span>
-                                  <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#1D3B66] whitespace-nowrap shrink-0">
-                                    <span>{link.meta[lang]}</span>
-                                    {isInternal ? (
-                                      <ArrowDownRight
-                                        className="h-3.5 w-3.5"
-                                        aria-hidden="true"
-                                      />
-                                    ) : (
-                                      <ArrowUpRight
-                                        className="h-3.5 w-3.5"
-                                        aria-hidden="true"
-                                      />
-                                    )}
-                                  </span>
-                                </a>
-                              );
-                            })}
-                          </div>
-                        </div>
+                        <p className="mt-3 font-mono text-lg font-bold tracking-[-0.02em] text-[#1449B8] tabular-nums">
+                          {concise?.metric[lang]}
+                        </p>
+
+                        <h3 className="mt-1.5 text-lg font-extrabold leading-snug tracking-[-0.022em] text-[#12151C] sm:text-xl">
+                          {concise?.shortTitle[lang] ?? study.title[lang]}
+                        </h3>
+
+                        <p className="mt-2 text-[14px] leading-[1.72] text-[#525D70]">
+                          {concise?.shortSubtitle[lang] ??
+                            study.oneLineOutcome[lang]}
+                        </p>
+                      </div>
+
+                      <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#E6EDF6] pt-4">
+                        <span className="font-mono text-[11px] text-[#7D889B] tabular-nums">
+                          {lang === 'zh'
+                            ? `${study.gallery.length} 张物料印样`
+                            : `${study.gallery.length} Plates`}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => onOpenCampaign(study.id)}
+                          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#DCE6F5] bg-[#F7FAFF] px-4 text-xs font-semibold text-[#1449B8] transition-all duration-200 hover:border-[#1449B8] hover:bg-[#1449B8] hover:text-white active:scale-95 whitespace-nowrap shrink-0"
+                        >
+                          <span>
+                            {lang === 'zh' ? '查看四段式复盘' : 'View Audit'}
+                          </span>
+                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
                       </div>
                     </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </article>
-            );
-          })}
+                  </article>
+                );
+              })}
+            </motion.div>
+          </AnimatePresence>
         </div>
 
-        {/* Extended Verified Hardware SKU Catalog (Cortea-Inspired Horizontal Track + Prev/Next) */}
-        <div className="mt-16 border-t border-[#DFDDD6] pt-10">
-          <div className="flex flex-wrap items-end justify-between gap-4">
+        {/* Methodology / Conversion Friction & ROI Comparison Table (Desktop 4-Col Table → Mobile Stacked Cards) */}
+        <div className="mt-14 sm:mt-16">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
-              <h3 className="font-serif text-2xl font-semibold tracking-tight text-[#0C0D10]">
-                {UI_COPY.sections.extendedSkuHeading[lang]}
-              </h3>
-              <p className="mt-1 font-mono text-xs text-[#5A5955]">
+              <p className="font-mono text-xs font-semibold tracking-[0.08em] text-[#1449B8] uppercase">
                 {lang === 'zh'
-                  ? '智能安防 · 智能养宠 · 车载影像（国内 / 海外）'
-                  : 'Smart Security · Pet Tech · Auto Imaging (CN & Global)'}
+                  ? 'METHODOLOGY & ROI AUDIT TABLE'
+                  : 'METHODOLOGY & ROI AUDIT TABLE'}
               </p>
+              <h3 className="mt-2 text-xl font-extrabold tracking-[-0.025em] text-[#12151C] sm:text-2xl">
+                {lang === 'zh' ? (
+                  <>
+                    转化摩擦诊断与
+                    <span className="text-[#D4830A]">制作提效复盘对比表</span>
+                  </>
+                ) : (
+                  <>
+                    Conversion Friction &{' '}
+                    <span className="text-[#D4830A]">Production ROI Ledger</span>
+                  </>
+                )}
+              </h3>
             </div>
-
-            <div className="flex items-center gap-2 lg:hidden">
-              <button
-                type="button"
-                onClick={() => scrollSkuTrack('prev')}
-                aria-label={lang === 'zh' ? '上一组硬件案例' : 'Previous hardware cards'}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#DFDDD6] bg-[#F9F8F5] text-[#0C0D10] transition-colors duration-150 hover:border-[#0C0D10] hover:bg-[#0C0D10] hover:text-[#F9F8F5]"
-              >
-                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollSkuTrack('next')}
-                aria-label={lang === 'zh' ? '下一组硬件案例' : 'Next hardware cards'}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#DFDDD6] bg-[#F9F8F5] text-[#0C0D10] transition-colors duration-150 hover:border-[#0C0D10] hover:bg-[#0C0D10] hover:text-[#F9F8F5]"
-              >
-                <ChevronRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
+            <p className="font-mono text-xs text-[#7D889B] tabular-nums">
+              {lang === 'zh'
+                ? '实测对比 · A810 Pro / 门铃 4 Pro / BW500'
+                : 'Audited · A810 Pro / Doorbell 4 Pro / BW500'}
+            </p>
           </div>
 
-          <div
-            ref={skuTrackRef}
-            className="focus-group no-scrollbar mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 lg:grid lg:grid-cols-4 lg:overflow-visible lg:pb-0"
-          >
-            {EXTENDED_HARDWARE_SKUS.map((sku, idx) => {
-              const isLightSurface = sku.surfaceTone === 'light';
-              return (
+          {/* Desktop 4-Column Hairline Table */}
+          <div className="gallery-card mt-5 hidden overflow-hidden rounded-[24px] md:block">
+            <table className="w-full border-collapse text-left">
+              <thead>
+                <tr className="border-b border-[#E6EDF6] bg-[#F7FAFF] font-mono text-[11px] font-semibold tracking-wider text-[#1449B8] uppercase">
+                  <th className="w-[18%] px-6 py-4">
+                    {lang === 'zh' ? '复盘维度' : 'Dimension'}
+                  </th>
+                  <th className="w-[30%] px-5 py-4">
+                    {lang === 'zh' ? '发现痛点' : 'Friction Found'}
+                  </th>
+                  <th className="w-[32%] px-5 py-4">
+                    {lang === 'zh' ? '改版 / 风控动作' : 'Action Taken'}
+                  </th>
+                  <th className="w-[20%] px-6 py-4 text-right">
+                    {lang === 'zh' ? '核验结果' : 'Audited Result'}
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E6EDF6] text-[13.5px] leading-[1.72]">
+                {METHODOLOGY_AUDIT_ROWS.map((row) => (
+                  <tr
+                    key={row.dimension.en}
+                    className="transition-colors duration-150 hover:bg-[#F7FAFF]/70"
+                  >
+                    <td className="px-6 py-4 align-top font-semibold text-[#12151C] tabular-nums">
+                      {row.dimension[lang]}
+                    </td>
+                    <td className="px-5 py-4 align-top text-[#525D70]">
+                      {row.painPoint[lang]}
+                    </td>
+                    <td className="px-5 py-4 align-top text-[#4A5568]">
+                      {row.action[lang]}
+                    </td>
+                    <td className="px-6 py-4 text-right align-top font-mono text-[13px] font-bold text-[#1449B8] tabular-nums">
+                      {row.result[lang]}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Mobile (<768px) Stacked Cards Degradation */}
+          <div className="mt-5 space-y-3.5 md:hidden">
+            {METHODOLOGY_AUDIT_ROWS.map((row) => (
               <div
+                key={row.dimension.en}
+                className="gallery-card rounded-[20px] p-4"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E6EDF6] pb-3">
+                  <span className="text-sm font-bold text-[#12151C] tabular-nums">
+                    {row.dimension[lang]}
+                  </span>
+                  <span className="font-mono text-xs font-bold text-[#1449B8] tabular-nums">
+                    {row.result[lang]}
+                  </span>
+                </div>
+                <div className="mt-3 space-y-2.5 text-[13px] leading-[1.7]">
+                  <p className="text-[#525D70]">
+                    <span className="font-semibold text-[#12151C]">
+                      {lang === 'zh' ? '痛点：' : 'Gap: '}
+                    </span>
+                    {row.painPoint[lang]}
+                  </p>
+                  <p className="text-[#4A5568]">
+                    <span className="font-semibold text-[#12151C]">
+                      {lang === 'zh' ? '动作：' : 'Action: '}
+                    </span>
+                    {row.action[lang]}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Extended Hardware SKU Footprint */}
+        <div className="mt-14 border-t border-[#E6EDF6] pt-12">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 className="text-lg font-extrabold tracking-[-0.02em] text-[#12151C] sm:text-xl">
+              {lang === 'zh'
+                ? '更多智能硬件上市版图（国内 / 海外）'
+                : 'Extended Hardware Launch Index (CN & Global)'}
+            </h3>
+            <span className="font-mono text-xs text-[#7D889B] tabular-nums">
+              {lang === 'zh'
+                ? '11 款 S 级旗舰全覆盖'
+                : '11 S-Tier Flagships Covered'}
+            </span>
+          </div>
+
+          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {EXTENDED_HARDWARE_SKUS.map((sku) => (
+              <a
                 key={sku.name.en}
-                className="focus-item flex w-[82vw] max-w-[320px] shrink-0 snap-start flex-col justify-between border border-[#DFDDD6] bg-[#F9F8F5] hover:border-[#1D3B66] sm:w-[46vw] lg:w-auto lg:max-w-none"
+                href={sku.evidenceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="gallery-card gallery-card-hover group flex flex-col justify-between overflow-hidden rounded-[22px] p-4"
               >
                 <div>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onOpenLightbox({
-                        src: sku.image,
-                        title: sku.name[lang],
-                        caption: sku.highlight[lang],
-                        fallbackTag: sku.name.en,
-                        evidenceUrl: sku.evidenceUrl,
-                      })
-                    }
-                    className={`group block w-full overflow-hidden ${
-                      isLightSurface
-                        ? 'border-b border-[#EAE8E1] bg-white'
-                        : 'bg-[#0C0D10]'
-                    }`}
-                    aria-label={
-                      lang === 'zh'
-                        ? `放大查看 ${sku.name.zh}`
-                        : `Enlarge ${sku.name.en}`
-                    }
-                  >
+                  <div className="flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-[16px] border border-[#E6EDF6] bg-white p-4">
                     <SafeImage
                       src={sku.image}
                       alt={sku.name[lang]}
                       fallbackTag={sku.name.en}
-                      tone={isLightSurface ? 'light' : 'dark'}
-                      containerClassName={`aspect-[16/10] w-full ${
-                        isLightSurface ? 'bg-white' : ''
-                      }`}
-                      className={`h-full w-full transition-transform duration-300 group-hover:scale-105 ${
-                        isLightSurface ? 'object-contain p-3.5' : 'object-cover'
-                      }`}
+                      tone="light"
+                      containerClassName="h-full w-full bg-white"
+                      className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
                     />
-                  </button>
-
-                  <div className="p-4">
-                    <p className="font-mono text-[10px] tracking-wider text-[#1D3B66] tabular-nums">
-                      REF. 0{idx + 1} · {sku.line[lang]}
-                    </p>
-                    <h4 className="mt-1.5 text-sm font-bold text-[#0C0D10]">
-                      {sku.name[lang]}
-                    </h4>
-                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#5A5955]">
-                      {sku.highlight[lang]}
-                    </p>
                   </div>
+                  <p className="mt-3.5 font-mono text-[10.5px] font-semibold text-[#1449B8]">
+                    {sku.line[lang]}
+                  </p>
+                  <h4 className="mt-1 text-sm font-bold leading-snug text-[#12151C]">
+                    {sku.name[lang]}
+                  </h4>
+                  <p className="mt-1.5 line-clamp-2 text-xs leading-[1.68] text-[#525D70]">
+                    {sku.highlight[lang]}
+                  </p>
                 </div>
 
-                <div className="border-t border-[#EAE8E1] px-4 py-2.5">
-                  <a
-                    href={sku.evidenceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[34px] items-center gap-1 text-xs font-semibold text-[#1D3B66] transition-colors duration-150 hover:text-[#0C0D10] hover:underline"
-                  >
-                    <span>{lang === 'zh' ? '查看案例页' : 'View Case'}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
+                <div className="mt-4 flex items-center justify-between border-t border-[#E6EDF6] pt-3 text-xs font-semibold text-[#1449B8]">
+                  <span>{lang === 'zh' ? '原案归档' : 'Archive'}</span>
+                  <ArrowUpRight
+                    className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
                 </div>
-              </div>
-              );
-            })}
+              </a>
+            ))}
           </div>
         </div>
       </div>

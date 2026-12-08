@@ -16,7 +16,7 @@ export function SafeImage({
   fallbackTag,
   className = 'h-full w-full object-cover',
   containerClassName = '',
-  tone = 'dark',
+  tone = 'light',
   loading = 'lazy',
 }: SafeImageProps) {
   const [failed, setFailed] = useState(false);
@@ -29,15 +29,15 @@ export function SafeImage({
         aria-label={alt}
         className={`flex flex-col items-center justify-center px-5 text-center select-none ${
           tone === 'dark'
-            ? 'bg-[#12141A] text-[#F9F8F5]'
-            : 'bg-[#ECEAE3] text-[#0C0D10]'
+            ? 'bg-[#12151C] text-[#F7FAFF]'
+            : 'bg-[#F3F7FD] text-[#12151C]'
         } ${containerClassName}`}
       >
-        <span className="font-serif text-lg font-medium tracking-tight opacity-90">
+        <span className="text-base font-bold tracking-tight opacity-90">
           {fallbackTag}
         </span>
-        <span className="mt-1.5 font-mono text-[10px] tracking-wider opacity-55">
-          Archival Plate · Portfolio Reference
+        <span className="mt-1.5 font-mono text-[10px] tracking-wider opacity-60">
+          GALLERY PLATE · PORTFOLIO ARCHIVE
         </span>
       </div>
     );
@@ -46,14 +46,14 @@ export function SafeImage({
   return (
     <div
       className={`relative overflow-hidden ${
-        tone === 'dark' ? 'bg-[#12141A]' : 'bg-[#ECEAE3]'
+        tone === 'dark' ? 'bg-[#12151C]' : 'bg-[#F3F7FD]'
       } ${containerClassName}`}
     >
       {!loaded && (
         <div
           aria-hidden="true"
           className={`absolute inset-0 ${
-            tone === 'dark' ? 'bg-[#161922]' : 'bg-[#E7E4DC]'
+            tone === 'dark' ? 'bg-[#1A1F2B]' : 'bg-[#EDF3FC]'
           }`}
         />
       )}
